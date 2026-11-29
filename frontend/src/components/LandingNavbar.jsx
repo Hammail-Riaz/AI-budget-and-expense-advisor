@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, Menu, WalletCards, X } from "lucide-react";
 
 const links = [
   ["Assistant", "#assistant"],
@@ -21,7 +21,7 @@ export default function LandingNavbar({ onOpenLogin, onOpenSignup }) {
     >
       <div className="nav-inner">
         <a href="#top" className="brand" aria-label="SpendWise AI home">
-          <span className="brand-mark"><Sparkles size={18} /></span>
+          <span className="brand-mark"><WalletCards size={18} /></span>
           <span>SpendWise <b>AI</b></span>
         </a>
 

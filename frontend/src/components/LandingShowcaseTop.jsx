@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import {
   ArrowRight, ArrowUpRight, BellRing, Check, CircleDollarSign,
   ClipboardCheck, CreditCard, ReceiptText, ShieldCheck, Sparkles,
-  TrendingUp, Wallet,
+  TrendingUp, Wallet,WalletCards
 } from "lucide-react";
 
 const accents = [

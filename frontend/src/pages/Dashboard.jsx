@@ -75,6 +75,7 @@ export function Dashboard({
   const hasBudget = budgetLimitNum !== null && !Number.isNaN(budgetLimitNum);
   const totalExpensesNum = Number(totalExpenses) || 0;
   const remainingBudgetNum = hasBudget ? budgetLimitNum - totalExpensesNum : null;
+  const utilizationPct =hasBudget && budgetLimitNum > 0  ? Math.min(100, (totalExpensesNum / budgetLimitNum) * 100)  : null;
 
   return (
     <div className="page-content">
@@ -220,32 +221,78 @@ export function Dashboard({
               No expense categories recorded for this month yet.
             </p>
           ) : (
-            <div style={{ width: "100%", height: 260 }}>
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={categorySeries}
-                    dataKey="value"
-                    nameKey="name"
-                    cx="50%"
-                    cy="50%"
-                    outerRadius={82}
-                    label={({ name, percent }) =>
-                      `${name} (${(percent * 100).toFixed(0)}%)`
-                    }
-                  >
-                    {categorySeries.map((entry, index) => (
-                      <Cell
-                        key={`cell-${entry.name}`}
-                        fill={PIE_COLORS[index % PIE_COLORS.length]}
-                      />
-                    ))}
-                  </Pie>
-                  <Tooltip formatter={(val) => formatRs(val)} />
-                  <Legend />
-                </PieChart>
-              </ResponsiveContainer>
-            </div>
+            // <div style={{ width: "100%", height: 260 }}>
+            //   <ResponsiveContainer width="100%" height="100%">
+            //     <PieChart>
+            //       <Pie
+            //         data={categorySeries}
+            //         dataKey="value"
+            //         nameKey="name"
+            //         cx="50%"
+            //         cy="50%"
+            //         outerRadius={82}
+            //         label={({ name, percent }) =>
+            //           `${name} (${(percent * 100).toFixed(0)}%)`
+            //         }
+            //       >
+            //         {categorySeries.map((entry, index) => (
+            //           <Cell
+            //             key={`cell-${entry.name}`}
+            //             fill={PIE_COLORS[index % PIE_COLORS.length]}
+            //           />
+            //         ))}
+            //       </Pie>
+            //       <Tooltip formatter={(val) => formatRs(val)} />
+            //       <Legend />
+            //     </PieChart>
+            //   </ResponsiveContainer>
+            // </div>
+                          
+              <div style={{ position: "relative", width: "100%", height: 260 }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={categorySeries}
+                      dataKey="value"
+                      nameKey="name"
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={56}
+                      outerRadius={82}
+                      paddingAngle={3}
+                      label={({ name, percent }) =>
+                        `${name} (${(percent * 100).toFixed(0)}%)`
+                      }
+                    >
+                      {categorySeries.map((entry, index) => (
+                        <Cell
+                          key={`cell-${entry.name}`}
+                          fill={PIE_COLORS[index % PIE_COLORS.length]}
+                        />
+                      ))}
+                    </Pie>
+                    <Tooltip formatter={(val) => formatRs(val)} />
+                    <Legend />
+                  </PieChart>
+                </ResponsiveContainer>
+                    
+                {/* Center Budget Utilization Overlay */}
+                <div
+                  style={{
+                    position: "absolute",
+                    top: "47%",
+                    left: "50%",
+                    transform: "translate(-50%, -50%)",
+                    textAlign: "center",
+                    pointerEvents: "none",
+                  }}
+                >
+                  <div style={{ fontSize: 18, fontWeight: 700, lineHeight: 1.2 }}>
+                    {utilizationPct.toFixed(1)}%
+                  </div>
+                  <div style={{ fontSize: 11, opacity: 0.7 }}>Budget Used</div>
+                </div>
+              </div>
           )}
         </div>
       </div>

@@ -10,6 +10,10 @@ import { Transactions } from "./pages/Transactions";
 import { Budgets } from "./pages/Budgets";
 import { AiInsights } from "./pages/AiInsights";
 import {LandingHome}from "./pages/LandingHome";
+import { Login, Signup } from "./pages/AuthPages";
+// import { AuthProvider, useAuth } from "./context/AuthContext";
+// import ProtectedRoute from "./routes/ProtectedRoute";
+// import GuestRoute from "./routes/GuestRoute";
 
 function SpendWiseWorkspace() {
   const {
@@ -33,13 +37,14 @@ function SpendWiseWorkspace() {
     analytics
   } = useFinanceData();
 
- const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
   const navigate = useNavigate();
   const location = useLocation();
 
   const isLandingPage = location.pathname === "/";
+  const isAuthPage =location.pathname === "/login" ||location.pathname === "/signup";
 
   const goToLanding = () => {
     navigate("/");
@@ -52,14 +57,26 @@ function SpendWiseWorkspace() {
   if (isLandingPage) {
     return (
       <LandingHome
-        onOpenLogin={goToDashboard}
-        onOpenSignup={goToDashboard}
-        onTryDemo={goToDashboard}
+      onOpenLogin={() => navigate("/login")}
+      onOpenSignup={() => navigate("/signup")}
+      onTryDemo={goToDashboard}
       />
     );
   }
 
+  if (isAuthPage) {
   return (
+    <Routes>
+      {/* <Route element={<GuestRoute />}> */}
+      <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<Signup />} />
+      {/* </Route> */}
+    </Routes>
+  );
+  }
+
+  return (
+    // <ProtectedRoute></ProtectedRoute>
       <div className="app-shell flex min-h-screen">
         <Sidebar onGoHome={goToLanding} />
         <div className="main-area">
@@ -131,9 +148,11 @@ function SpendWiseWorkspace() {
 export default function App() {
   return (
     <ThemeProvider>
-      <BrowserRouter>
-        <SpendWiseWorkspace />
-      </BrowserRouter>
+      {/* <AuthProvider> */}
+        <BrowserRouter>
+          <SpendWiseWorkspace />
+        </BrowserRouter>
+      {/* </AuthProvider> */}
     </ThemeProvider>
   );
 }
