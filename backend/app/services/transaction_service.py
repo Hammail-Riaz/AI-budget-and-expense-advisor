@@ -1,13 +1,15 @@
+
 from .. import db
 from ..models import Transaction
 
 
-def create_transaction(data):
+def create_transaction(data, user_id):
     """
-    Create and save a transaction in the database.
+    Create a transaction belonging to a specific user.
     """
 
     transaction = Transaction(
+        user_id=user_id,
         amount=data["amount"],
         category=data["category"],
         type=data["type"],
@@ -24,12 +26,16 @@ def create_transaction(data):
     except Exception:
         db.session.rollback()
         raise
-    
-    
-# for the GET/api/transactions endpoint 
-def get_all_transactions():
 
-    transactions = Transaction.query.order_by(
+
+def get_all_transactions(user_id):
+    """
+    Retrieve only the transactions belonging to a specific user.
+    """
+
+    transactions = Transaction.query.filter_by(
+        user_id=user_id
+    ).order_by(
         Transaction.date.desc(),
         Transaction.id.desc()
     ).all()
@@ -37,18 +43,20 @@ def get_all_transactions():
     return transactions
 
 
-# for the DELETE/api/transactions/<int:transaction_id> endpoint
-def delete_transaction(transaction_id):
+def delete_transaction(transaction_id, user_id):
+    """
+    Delete a transaction only if it belongs to the specified user.
+    """
 
-    # Find transaction by ID
-    transaction = db.session.get(Transaction, transaction_id)
+    transaction = Transaction.query.filter_by(
+        id=transaction_id,
+        user_id=user_id
+    ).first()
 
-    # Check whether transaction exists
     if transaction is None:
         return False
 
     try:
-        # Delete transaction
         db.session.delete(transaction)
         db.session.commit()
 

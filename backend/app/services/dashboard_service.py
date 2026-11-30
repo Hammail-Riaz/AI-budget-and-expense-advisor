@@ -6,7 +6,7 @@ from .. import db
 from ..models import Transaction, Budget
 
 
-def get_dashboard_statistics():
+def get_dashboard_statistics(user_id):
 
     # Get current month and year
     today = date.today()
@@ -21,19 +21,21 @@ def get_dashboard_statistics():
     else:
         next_month = date(current_year, current_month + 1, 1)
 
-    # Calculate total income
+    # Calculate total income for this user
     total_income = db.session.query(
         db.func.coalesce(db.func.sum(Transaction.amount), 0)
     ).filter(
+        Transaction.user_id == user_id,
         Transaction.type == "Income",
         Transaction.date >= start_date,
         Transaction.date < next_month
     ).scalar()
 
-    # Calculate total expenses
+    # Calculate total expenses for this user
     total_expenses = db.session.query(
         db.func.coalesce(db.func.sum(Transaction.amount), 0)
     ).filter(
+        Transaction.user_id == user_id,
         Transaction.type == "Expense",
         Transaction.date >= start_date,
         Transaction.date < next_month
@@ -46,8 +48,9 @@ def get_dashboard_statistics():
     # Calculate balance
     balance = total_income - total_expenses
 
-    # Retrieve current month's budget
+    # Retrieve this user's current month's budget
     budget = Budget.query.filter_by(
+        user_id=user_id,
         month=current_month,
         year=current_year
     ).first()

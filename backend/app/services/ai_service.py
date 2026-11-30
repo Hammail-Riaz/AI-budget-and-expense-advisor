@@ -1,7 +1,6 @@
 
 import os
 import json
-import requests
 
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
@@ -19,11 +18,8 @@ from groq import (
     APIStatusError
 )
 
-GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 
-# Grok API configuration
-GROK_URL = "https://api.x.ai/v1/responses"
-GROK_MODEL = os.getenv("XAI_MODEL", "grok-4.7")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 
 
 class AIServiceError(Exception):
@@ -35,9 +31,11 @@ class AIServiceError(Exception):
         super().__init__(message)
 
 
-def build_financial_report():
+def build_financial_report(user_id):
     """
-    Retrieve and calculate the current month's financial data.
+    Retrieve and calculate the authenticated user's
+    current month's financial data.
+
     All financial calculations are performed in Python.
     """
 
@@ -54,6 +52,7 @@ def build_financial_report():
     total_income = db.session.query(
         func.coalesce(func.sum(Transaction.amount), 0)
     ).filter(
+        Transaction.user_id == user_id,
         Transaction.type == "Income",
         Transaction.date >= month_start,
         Transaction.date < next_month_start
@@ -63,6 +62,7 @@ def build_financial_report():
     total_expenses = db.session.query(
         func.coalesce(func.sum(Transaction.amount), 0)
     ).filter(
+        Transaction.user_id == user_id,
         Transaction.type == "Expense",
         Transaction.date >= month_start,
         Transaction.date < next_month_start
@@ -71,8 +71,9 @@ def build_financial_report():
     total_income = Decimal(str(total_income))
     total_expenses = Decimal(str(total_expenses))
 
-    # Retrieve current month's budget
+    # Retrieve authenticated user's current month's budget
     budget = Budget.query.filter_by(
+        user_id=user_id,
         month=today.month,
         year=today.year
     ).first()
@@ -84,18 +85,22 @@ def build_financial_report():
 
         budget_utilization = (
             total_expenses / monthly_budget * Decimal("100")
-        ).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+        ).quantize(
+            Decimal("0.1"),
+            rounding=ROUND_HALF_UP
+        )
 
     else:
         monthly_budget = None
         remaining_budget = None
         budget_utilization = None
 
-    # Retrieve expense totals grouped by category
+    # Retrieve authenticated user's expense totals by category
     category_results = db.session.query(
         Transaction.category,
         func.sum(Transaction.amount)
     ).filter(
+        Transaction.user_id == user_id,
         Transaction.type == "Expense",
         Transaction.date >= month_start,
         Transaction.date < next_month_start
@@ -104,7 +109,9 @@ def build_financial_report():
     ).all()
 
     category_breakdown = {
-        category: str(Decimal(str(amount)).quantize(Decimal("0.01")))
+        category: str(
+            Decimal(str(amount)).quantize(Decimal("0.01"))
+        )
         for category, amount in category_results
     }
 
@@ -115,10 +122,16 @@ def build_financial_report():
             "month": today.month,
             "year": today.year
         },
-        "total_income": str(total_income.quantize(Decimal("0.01"))),
-        "total_expenses": str(total_expenses.quantize(Decimal("0.01"))),
+        "total_income": str(
+            total_income.quantize(Decimal("0.01"))
+        ),
+        "total_expenses": str(
+            total_expenses.quantize(Decimal("0.01"))
+        ),
         "balance": str(
-            (total_income - total_expenses).quantize(Decimal("0.01"))
+            (total_income - total_expenses).quantize(
+                Decimal("0.01")
+            )
         ),
         "monthly_budget": (
             str(monthly_budget.quantize(Decimal("0.01")))
@@ -137,13 +150,16 @@ def build_financial_report():
 
     return report
 
+
 def generate_ai_advice(report):
     """
-    Send financial report to Groq and generate
+    Send the user's financial report to Groq and generate
     personalized financial recommendations.
     """
 
     api_key = os.getenv("GROQ_API_KEY")
+    
+
 
     if not api_key:
         raise AIServiceError(
@@ -153,7 +169,6 @@ def generate_ai_advice(report):
 
     client = Groq(api_key=api_key)
 
-    
     prompt = f"""
 You are a professional personal finance advisor specializing
 in budgeting, expense management, and financial education.
@@ -298,7 +313,6 @@ situation and make better financial decisions.
 
 Generate the final advice using the four required sections.
 """
-
 
     try:
         response = client.chat.completions.create(

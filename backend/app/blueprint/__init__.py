@@ -4,6 +4,7 @@ from .dashboard import dashboard_bp
 from .budget import budget_bp
 from .analytics import analytics_bp
 from .ai import ai_bp
+from .auth import auth_bp
 
 def register_blueprints(app):
 
@@ -30,4 +31,9 @@ def register_blueprints(app):
     app.register_blueprint(
     ai_bp,
     url_prefix="/api/ai"
-)
+    )
+    
+    app.register_blueprint(
+    auth_bp,
+    url_prefix="/api/auth"
+    )

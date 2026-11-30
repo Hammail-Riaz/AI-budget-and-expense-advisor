@@ -1,5 +1,4 @@
 from datetime import date
-from decimal import Decimal
 
 from sqlalchemy import func, extract
 
@@ -7,7 +6,7 @@ from .. import db
 from ..models import Transaction
 
 
-def get_spending_analytics():
+def get_spending_analytics(user_id):
 
     today = date.today()
 
@@ -24,6 +23,7 @@ def get_spending_analytics():
         Transaction.category,
         func.sum(Transaction.amount).label("total")
     ).filter(
+        Transaction.user_id == user_id,
         Transaction.type == "Expense",
         Transaction.date >= current_month_start,
         Transaction.date < next_month_start
@@ -54,6 +54,7 @@ def get_spending_analytics():
         extract("month", Transaction.date).label("month"),
         func.sum(Transaction.amount).label("total")
     ).filter(
+        Transaction.user_id == user_id,
         Transaction.type == "Expense",
         Transaction.date >= monthly_start,
         Transaction.date < next_month_start

@@ -1,4 +1,5 @@
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, request, jsonify, current_app
+from flask_jwt_extended import jwt_required, get_jwt_identity
 from marshmallow import ValidationError
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -8,8 +9,6 @@ from ..services.transaction_service import (
     get_all_transactions,
     delete_transaction
 )
-from flask import Blueprint, request, jsonify, current_app
-
 
 transactions_bp = Blueprint(
     "transactions",
@@ -18,28 +17,28 @@ transactions_bp = Blueprint(
 
 transaction_schema = TransactionSchema()
 
-
 @transactions_bp.route("", methods=["POST"])
+@jwt_required()
 def add_transaction():
 
-    # 1. Check whether the request contains JSON
+    user_id = int(get_jwt_identity())
+
     if not request.is_json:
         return jsonify({
             "success": False,
             "message": "Request must contain JSON data"
         }), 400
 
-    # 2. Read JSON data
     payload = request.get_json()
 
     try:
-        # 3. Validate incoming data
         validated_data = transaction_schema.load(payload)
 
-        # 4. Save transaction through service layer
-        transaction = create_transaction(validated_data)
+        transaction = create_transaction(
+            validated_data,
+            user_id
+        )
 
-        # 5. Return successful response
         return jsonify({
             "success": True,
             "message": "Transaction added successfully",
@@ -54,27 +53,30 @@ def add_transaction():
         }), 400
 
     except SQLAlchemyError:
+        current_app.logger.exception("Database error adding transaction")
+
         return jsonify({
             "success": False,
             "message": "Database error while saving transaction"
         }), 500
-        
+
     except Exception:
         current_app.logger.exception("Unexpected error adding transaction")
 
-    return jsonify({
-        "success": False,
-        "message": "An unexpected server error occurred"
-    }), 500
-    
-    
-    
+        return jsonify({
+            "success": False,
+            "message": "An unexpected server error occurred"
+        }), 500   
+
 
 @transactions_bp.route("", methods=["GET"])
+@jwt_required()
 def get_transactions():
 
+    user_id = int(get_jwt_identity())
+
     try:
-        transactions = get_all_transactions()
+        transactions = get_all_transactions(user_id)
 
         return jsonify({
             "success": True,
@@ -101,15 +103,21 @@ def get_transactions():
             "success": False,
             "message": "An unexpected server error occurred"
         }), 500
-
-
-
-# for deteleting a transaction by ID
+        
+        
+        
+        
 @transactions_bp.route("/<int:transaction_id>", methods=["DELETE"])
+@jwt_required()
 def remove_transaction(transaction_id):
 
+    user_id = int(get_jwt_identity())
+
     try:
-        deleted = delete_transaction(transaction_id)
+        deleted = delete_transaction(
+            transaction_id,
+            user_id
+        )
 
         if not deleted:
             return jsonify({

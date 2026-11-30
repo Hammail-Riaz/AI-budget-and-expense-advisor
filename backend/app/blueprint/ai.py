@@ -1,5 +1,6 @@
 
 from flask import Blueprint, jsonify, current_app
+from flask_jwt_extended import jwt_required, get_jwt_identity
 from sqlalchemy.exc import SQLAlchemyError
 
 from ..services.ai_service import (
@@ -13,11 +14,15 @@ ai_bp = Blueprint("ai", __name__)
 
 
 @ai_bp.route("/advice", methods=["POST"])
+@jwt_required()
 def generate_advice():
 
     try:
-        # Step 1: Prepare financial report
-        financial_report = build_financial_report()
+        # Get authenticated user's ID from JWT
+        user_id = int(get_jwt_identity())
+
+        # Step 1: Prepare user's financial report
+        financial_report = build_financial_report(user_id)
 
         # Step 2: Generate AI advice
         advice = generate_ai_advice(financial_report)

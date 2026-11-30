@@ -2,6 +2,7 @@
 from flask import Blueprint, request, jsonify, current_app
 from marshmallow import ValidationError
 from sqlalchemy.exc import SQLAlchemyError
+from flask_jwt_extended import jwt_required, get_jwt_identity
 
 from ..schemas import BudgetSchema
 from ..services.budget_service import save_budget, get_budget
@@ -11,9 +12,11 @@ budget_bp = Blueprint("budget", __name__)
 
 budget_schema = BudgetSchema()
 
-
 @budget_bp.route("", methods=["POST"])
+@jwt_required()
 def create_or_update_budget():
+
+    user_id = int(get_jwt_identity())
 
     if not request.is_json:
         return jsonify({
@@ -26,7 +29,7 @@ def create_or_update_budget():
     try:
         validated_data = budget_schema.load(payload)
 
-        budget = save_budget(validated_data)
+        budget = save_budget(validated_data, user_id)
 
         return jsonify({
             "success": True,
@@ -61,21 +64,19 @@ def create_or_update_budget():
             "message": "An unexpected server error occurred"
         }), 500
 
-
-
 @budget_bp.route("", methods=["GET"])
+@jwt_required()
 def retrieve_budget():
 
+    user_id = int(get_jwt_identity())
+
     try:
-        # Get month and year from query parameters
         month_param = request.args.get("month")
         year_param = request.args.get("year")
 
-        # Convert parameters to integers
         month = int(month_param) if month_param else None
         year = int(year_param) if year_param else None
 
-        # Validate month and year
         if month is not None and not 1 <= month <= 12:
             return jsonify({
                 "success": False,
@@ -88,8 +89,7 @@ def retrieve_budget():
                 "message": "Year must be between 2020 and 2100"
             }), 400
 
-        # Retrieve budget from service
-        budget = get_budget(month, year)
+        budget = get_budget(user_id, month, year)
 
         if budget is None:
             return jsonify({

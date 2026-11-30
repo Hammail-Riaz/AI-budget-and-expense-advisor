@@ -4,22 +4,22 @@ from ..models import Budget
 
 from datetime import date
 
-def save_budget(data):
 
-    # Find an existing budget for this month and year
+def save_budget(data, user_id):
+
     budget = Budget.query.filter_by(
+        user_id=user_id,
         month=data["month"],
         year=data["year"]
     ).first()
 
     try:
         if budget:
-            # Update existing budget
             budget.monthly_limit = data["monthly_limit"]
 
         else:
-            # Create a new budget
             budget = Budget(
+                user_id=user_id,
                 monthly_limit=data["monthly_limit"],
                 month=data["month"],
                 year=data["year"]
@@ -36,12 +36,8 @@ def save_budget(data):
         raise
 
 
+def get_budget(user_id, month=None, year=None):
 
-
-
-def get_budget(month=None, year=None):
-
-    # Use the current month and year if not provided
     today = date.today()
 
     if month is None:
@@ -50,8 +46,8 @@ def get_budget(month=None, year=None):
     if year is None:
         year = today.year
 
-    # Find the budget for the requested month and year
     budget = Budget.query.filter_by(
+        user_id=user_id,
         month=month,
         year=year
     ).first()
