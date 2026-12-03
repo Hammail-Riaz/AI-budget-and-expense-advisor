@@ -1,43 +1,43 @@
-import { apiRequest } from "./api";
+import { api } from "./api";
 
 export const financeService = {
   getDashboard() {
-    return apiRequest("/dashboard");
+    return api("/dashboard");
   },
 
   getAnalytics() {
-    return apiRequest("/analytics");
+    return api("/analytics");
   },
 
   getTransactions() {
-    return apiRequest("/transactions");
+    return api("/transactions");
   },
 
   createTransaction(tx) {
-    return apiRequest("/transactions", {
+    return api("/transactions", {
       method: "POST",
       body: tx,
     });
   },
 
   deleteTransaction(id) {
-    return apiRequest(`/transactions/${id}`, {
+    return api(`/transactions/${id}`, {
       method: "DELETE",
     });
   },
 
   getBudget(params = {}) {
     const query = new URLSearchParams(params).toString();
-    return apiRequest(`/budget${query ? `?${query}` : ""}`);
+    return api(`/budget${query ? `?${query}` : ""}`);
   },
 
   saveBudget(budgetData) {
-    return apiRequest("/budget", {
+    return api("/budget", {
       method: "POST",
       body: budgetData,
     });
   },
   getInsights() {
-    return apiRequest("/insights");
+    return api("/insights");
   },  
 };

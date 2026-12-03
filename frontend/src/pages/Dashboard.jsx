@@ -75,7 +75,7 @@ export function Dashboard({
   const hasBudget = budgetLimitNum !== null && !Number.isNaN(budgetLimitNum);
   const totalExpensesNum = Number(totalExpenses) || 0;
   const remainingBudgetNum = hasBudget ? budgetLimitNum - totalExpensesNum : null;
-  const utilizationPct =hasBudget && budgetLimitNum > 0  ? Math.min(100, (totalExpensesNum / budgetLimitNum) * 100)  : null;
+  const utilizationPct = hasBudget && budgetLimitNum > 0  ? Math.min(100, (totalExpensesNum / budgetLimitNum) * 100)  : null;
 
   return (
     <div className="page-content">

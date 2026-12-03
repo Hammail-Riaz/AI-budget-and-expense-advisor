@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { BrowserRouter, Routes, Route, useNavigate, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useNavigate, useLocation, Navigate } from "react-router-dom";
 import { ThemeProvider } from "./context/ThemeContext";
 import { useFinanceData } from "./hooks/useFinanceData";
 import { Sidebar } from "./components/Sidebar";
@@ -11,9 +11,10 @@ import { Budgets } from "./pages/Budgets";
 import { AiInsights } from "./pages/AiInsights";
 import {LandingHome}from "./pages/LandingHome";
 import { Login, Signup } from "./pages/AuthPages";
-// import { AuthProvider, useAuth } from "./context/AuthContext";
-// import ProtectedRoute from "./routes/ProtectedRoute";
-// import GuestRoute from "./routes/GuestRoute";
+import { AuthProvider, useAuth } from "./context/AuthContext";
+import ProtectedRoute from "./routes/ProtectedRoute";
+import GuestRoute from "./routes/GuestRoute";
+import Profile from "./pages/Profile";
 
 function SpendWiseWorkspace() {
   const {
@@ -67,16 +68,16 @@ function SpendWiseWorkspace() {
   if (isAuthPage) {
   return (
     <Routes>
-      {/* <Route element={<GuestRoute />}> */}
+      <Route element={<GuestRoute />}>
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
-      {/* </Route> */}
+      </Route>
     </Routes>
   );
   }
 
   return (
-    // <ProtectedRoute></ProtectedRoute>
+    <ProtectedRoute>
       <div className="app-shell flex min-h-screen">
         <Sidebar onGoHome={goToLanding} />
         <div className="main-area">
@@ -132,6 +133,17 @@ function SpendWiseWorkspace() {
               }
             />
             <Route path="/insights" element={<AiInsights />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route
+                path="/profile"
+                element={
+                  <Profile
+                    transactions={transactions}
+                    loading={loading}
+                    error={error}
+                  />
+                }
+              />
           </Routes>
         </main>
       </div>
@@ -142,17 +154,18 @@ function SpendWiseWorkspace() {
         onSave={addTransaction}
       />
     </div>
+    </ProtectedRoute>
   );
 }
 
 export default function App() {
   return (
     <ThemeProvider>
-      {/* <AuthProvider> */}
+      <AuthProvider>
         <BrowserRouter>
           <SpendWiseWorkspace />
         </BrowserRouter>
-      {/* </AuthProvider> */}
+      </AuthProvider>
     </ThemeProvider>
   );
 }

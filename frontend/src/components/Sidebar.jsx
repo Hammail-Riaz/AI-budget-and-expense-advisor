@@ -8,6 +8,7 @@ import {
   ChevronDown,
   WalletCards,
   Menu,
+  UserRound,
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -15,6 +16,7 @@ const NAV_ITEMS = [
   { label: "Transactions", to: "/transactions", icon: ArrowLeftRight },
   { label: "Budgets", to: "/budgets", icon: Wallet },
   { label: "AI Insights", to: "/insights", icon: Sparkles },
+  { label: "Profile", to: "/profile", icon: UserRound },
 ];
 
 export function Sidebar({
