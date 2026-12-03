@@ -1,11 +1,12 @@
 
 import os
 
-from flask import Flask, jsonify
+from flask import Flask
 from flask_cors import CORS
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from dotenv import load_dotenv
+from flask_jwt_extended import JWTManager
 
 # Load environment variables
 # load_dotenv()
@@ -13,6 +14,7 @@ from dotenv import load_dotenv
 # Initialize extensions
 db = SQLAlchemy()
 migrate = Migrate()
+jwt = JWTManager()
 
 from dotenv import load_dotenv
 
@@ -33,6 +35,8 @@ def create_app():
 
     # Application configuration
     app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
+    app.config["JWT_SECRET_KEY"] = os.getenv("JWT_SECRET_KEY")
+    app.config["JWT_ACCESS_TOKEN_EXPIRES"] = 3600
 
     app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv(
         "DATABASE_URL", "sqlite:///budget.db"
@@ -43,6 +47,7 @@ def create_app():
     # Initialize extensions
     db.init_app(app)
     migrate.init_app(app, db)
+    jwt.init_app(app)
 
     # Import models and register blueprints
     from . import models
@@ -60,11 +65,5 @@ def create_app():
         }
     )
 
-    @app.route("/api/health", methods=["GET"])
-    def health_check():
-        return jsonify({
-            "success": True,
-            "message": "AI Budget Advisor API is running"
-        }), 200
 
     return app

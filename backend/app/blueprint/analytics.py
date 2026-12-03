@@ -1,5 +1,5 @@
-
 from flask import Blueprint, jsonify, current_app
+from flask_jwt_extended import jwt_required, get_jwt_identity
 from sqlalchemy.exc import SQLAlchemyError
 
 from ..services.analytics_service import get_spending_analytics
@@ -9,10 +9,13 @@ analytics_bp = Blueprint("analytics", __name__)
 
 
 @analytics_bp.route("", methods=["GET"])
+@jwt_required()
 def retrieve_analytics():
 
+    user_id = int(get_jwt_identity())
+
     try:
-        analytics = get_spending_analytics()
+        analytics = get_spending_analytics(user_id)
 
         return jsonify({
             "success": True,
