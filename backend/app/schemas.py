@@ -1,26 +1,10 @@
 
 from marshmallow import Schema, fields, validate, validates, ValidationError, validates_schema
+from ..constants.categories import (
+    INCOME_CATEGORIES,
+    EXPENSE_CATEGORIES
+)
 
-
-# Supported transaction categories
-INCOME_CATEGORIES = [
-    "Pocket Money",
-    "Salary",
-    "Freelancing",
-    "Business Income",
-    "Other Income"
-]
-
-EXPENSE_CATEGORIES = [
-    "Food",
-    "Transport",
-    "Education",
-    "Shopping",
-    "Entertainment",
-    "Bills",
-    "Healthcare",
-    "Other"
-]
 
 
 class TransactionSchema(Schema):
@@ -55,7 +39,7 @@ class TransactionSchema(Schema):
         format="%Y-%m-%d"
     )
 
-    
+        
     @validates_schema
     def validate_transaction_category(self, data, **kwargs):
 
@@ -85,6 +69,33 @@ class BudgetSchema(Schema):
     id = fields.Integer(dump_only=True)
 
     monthly_limit = fields.Decimal(
+        required=True,
+        as_string=True,
+        places=2,
+        validate=validate.Range(min=0.01)
+    )
+
+    month = fields.Integer(
+        required=True,
+        validate=validate.Range(min=1, max=12)
+    )
+
+    year = fields.Integer(
+        required=True,
+        validate=validate.Range(min=2020, max=2100)
+    )
+
+
+class CategoryBudgetSchema(Schema):
+
+    id = fields.Integer(dump_only=True)
+
+    category = fields.String(
+        required=True,
+        validate=validate.OneOf(EXPENSE_CATEGORIES)
+    )
+
+    limit_amount = fields.Decimal(
         required=True,
         as_string=True,
         places=2,

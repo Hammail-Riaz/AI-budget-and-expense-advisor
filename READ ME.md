@@ -1101,18 +1101,26 @@ Suggested response structure:
 
 ``` json
 {
-  "summary": {
-    "total_income": 10000,
-    "total_expenses": 6500,
-    "net_balance": 3500,
-    "monthly_budget": 80000,
-    "remaining_budget": 73500,
-    "budget_utilization_percent": 8.1
-  },
-  "category_breakdown": [],
-  "six_month_trend": [],
-  "upcoming_recurring": [],
-  "recent_transactions": []
+  "success": true,
+  "message": "Dashboard statistics retrieved successfully",
+  "dashboard": {
+    "period": {
+      "month": 11,
+      "year": 2026
+    },
+    "summary": {
+      "total_income": "10000.00",
+      "total_expenses": "6500.00",
+      "net_balance": "3500.00",
+      "monthly_budget": "80000.00",
+      "remaining_budget": "73500.00",
+      "budget_utilization_percent": 8.13
+    },
+    "category_breakdown": [],
+    "six_month_trend": [],
+    "upcoming_recurring": [],
+    "recent_transactions": []
+  }
 }
 ```
 

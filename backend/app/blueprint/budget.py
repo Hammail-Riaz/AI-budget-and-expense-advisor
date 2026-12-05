@@ -1,20 +1,26 @@
-
 from flask import Blueprint, request, jsonify, current_app
 from marshmallow import ValidationError
 from sqlalchemy.exc import SQLAlchemyError
 from flask_jwt_extended import jwt_required, get_jwt_identity
 
-from ..schemas import BudgetSchema
-from ..services.budget_service import save_budget, get_budget
+from ..schemas import BudgetSchema, CategoryBudgetSchema
+
+from ..services.budget_service import (
+    save_budget,
+    save_category_budget,
+    get_all_budgets
+)
 
 
 budget_bp = Blueprint("budget", __name__)
 
 budget_schema = BudgetSchema()
+category_budget_schema = CategoryBudgetSchema()
 
-@budget_bp.route("", methods=["POST"])
+
+@budget_bp.route("/overall", methods=["POST"])
 @jwt_required()
-def create_or_update_budget():
+def create_or_update_overall_budget():
 
     user_id = int(get_jwt_identity())
 
@@ -29,13 +35,14 @@ def create_or_update_budget():
     try:
         validated_data = budget_schema.load(payload)
 
-        budget = save_budget(validated_data, user_id)
+        budget, created = save_budget(validated_data, user_id)
 
         return jsonify({
             "success": True,
-            "message": "Budget saved successfully",
+            "message": "Overall budget created successfully" if created
+                       else "Overall budget updated successfully",
             "budget": budget_schema.dump(budget)
-        }), 200
+        }), 201 if created else 200
 
     except ValidationError as error:
         return jsonify({
@@ -46,7 +53,7 @@ def create_or_update_budget():
 
     except SQLAlchemyError:
         current_app.logger.exception(
-            "Database error while saving budget"
+            "Database error while saving overall budget"
         )
 
         return jsonify({
@@ -56,17 +63,74 @@ def create_or_update_budget():
 
     except Exception:
         current_app.logger.exception(
-            "Unexpected error saving budget"
+            "Unexpected error saving overall budget"
         )
 
         return jsonify({
             "success": False,
             "message": "An unexpected server error occurred"
         }), 500
+        
+@budget_bp.route("/category", methods=["POST"])
+@jwt_required()
+def create_or_update_category_budget():
 
+    user_id = int(get_jwt_identity())
+
+    if not request.is_json:
+        return jsonify({
+            "success": False,
+            "message": "Request must contain JSON data"
+        }), 400
+
+    payload = request.get_json()
+
+    try:
+        validated_data = category_budget_schema.load(payload)
+
+        category_budget, created = save_category_budget(
+            validated_data,
+            user_id
+        )
+
+        return jsonify({
+            "success": True,
+            "message": "Category budget created successfully" if created
+                       else "Category budget updated successfully",
+            "budget": category_budget_schema.dump(category_budget)
+        }), 201 if created else 200
+
+    except ValidationError as error:
+        return jsonify({
+            "success": False,
+            "message": "Validation failed",
+            "errors": error.messages
+        }), 400
+
+    except SQLAlchemyError:
+        current_app.logger.exception(
+            "Database error while saving category budget"
+        )
+
+        return jsonify({
+            "success": False,
+            "message": "Database error while saving category budget"
+        }), 500
+
+    except Exception:
+        current_app.logger.exception(
+            "Unexpected error saving category budget"
+        )
+
+        return jsonify({
+            "success": False,
+            "message": "An unexpected server error occurred"
+        }), 500
+        
+        
 @budget_bp.route("", methods=["GET"])
 @jwt_required()
-def retrieve_budget():
+def retrieve_all_budgets():
 
     user_id = int(get_jwt_identity())
 
@@ -89,18 +153,12 @@ def retrieve_budget():
                 "message": "Year must be between 2020 and 2100"
             }), 400
 
-        budget = get_budget(user_id, month, year)
-
-        if budget is None:
-            return jsonify({
-                "success": False,
-                "message": "Budget not found"
-            }), 404
+        budgets = get_all_budgets(user_id, month, year)
 
         return jsonify({
             "success": True,
-            "message": "Budget retrieved successfully",
-            "budget": budget_schema.dump(budget)
+            "message": "Budgets retrieved successfully",
+            **budgets
         }), 200
 
     except ValueError:
@@ -111,17 +169,17 @@ def retrieve_budget():
 
     except SQLAlchemyError:
         current_app.logger.exception(
-            "Database error while retrieving budget"
+            "Database error while retrieving budgets"
         )
 
         return jsonify({
             "success": False,
-            "message": "Database error while retrieving budget"
+            "message": "Database error while retrieving budgets"
         }), 500
 
     except Exception:
         current_app.logger.exception(
-            "Unexpected error retrieving budget"
+            "Unexpected error retrieving budgets"
         )
 
         return jsonify({
