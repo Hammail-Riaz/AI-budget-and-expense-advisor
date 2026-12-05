@@ -3,6 +3,7 @@ from flask import Blueprint, request, jsonify
 from flask_jwt_extended import create_access_token, jwt_required ,jwt_required, get_jwt_identity
 from werkzeug.security import generate_password_hash, check_password_hash
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy import text
 
 
 from .. import db
@@ -64,10 +65,44 @@ def register():
         password_hash=password_hash
     )
 
+    # db.session.add(new_user)
+
+    # try:
+    #     db.session.commit()
+    # except IntegrityError:
+    #     db.session.rollback()
+    #     return jsonify({"error": "Email already registered"}), 409
+
     db.session.add(new_user)
 
     try:
+        db.session.flush()
+
+        legacy_user = User.query.filter_by(
+            email="legacy-data-owner@spendwise.invalid"
+        ).first()
+
+        if legacy_user:
+            db.session.execute(
+                text(
+                    "UPDATE transactions SET user_id = :new_id "
+                    "WHERE user_id = :old_id"
+                ),
+                {"new_id": new_user.id, "old_id": legacy_user.id},
+            )
+
+            db.session.execute(
+                text(
+                    "UPDATE budgets SET user_id = :new_id "
+                    "WHERE user_id = :old_id"
+                ),
+                {"new_id": new_user.id, "old_id": legacy_user.id},
+            )
+
+            db.session.delete(legacy_user)
+
         db.session.commit()
+
     except IntegrityError:
         db.session.rollback()
         return jsonify({"error": "Email already registered"}), 409

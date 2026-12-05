@@ -15,6 +15,7 @@ import {
   WalletCards,
 } from "lucide-react";
 import "./../assets/styles/auth.css";
+import {useAuth} from "../context/AuthContext";
 
 function GoogleIcon() {
   return (
@@ -132,9 +133,10 @@ function AuthScreen({ mode = "login" }) {
   const isSignup = mode === "signup";
   const [showPassword, setShowPassword] = useState(false);
   const [notice, setNotice] = useState("");
+  const { login, register } = useAuth();
 
   const {
-    register,
+    register : registerField,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm({
@@ -146,18 +148,37 @@ function AuthScreen({ mode = "login" }) {
     },
   });
 
+  
   const onSubmit = async (values) => {
-    // Backend integration will be added when the authentication API is ready.
-    // Do not store passwords or tokens in this frontend-only placeholder.
-    setNotice(
-      isSignup
-        ? "Your sign-up form is valid. Account creation will be enabled when the API is connected."
-        : "Your login form is valid. Authentication will be enabled when the API is connected."
-    );
-
-    // values are ready to pass to your future register/login service.
-    void values;
+    try {
+      setNotice("");
+    
+      if (isSignup) {
+        await register(
+          values.fullName,
+          values.email,
+          values.password
+        );
+      
+        setNotice("Account created successfully!");
+      } else {
+        await login(
+          values.email,
+          values.password
+        );
+      
+        setNotice("Login successful!");
+      }
+    
+    } catch (error) {
+      console.error("Authentication error:", error);
+    
+      setNotice(
+        error.message || "Authentication failed. Please try again."
+      );
+    }
   };
+
 
   const handleGoogle = () => {
     setNotice("Google authentication will be available after OAuth integration.");
@@ -212,7 +233,7 @@ function AuthScreen({ mode = "login" }) {
                 placeholder="Enter your full name"
                 icon={UserRound}
                 autoComplete="name"
-                registration={register("fullName", {
+                registration={registerField("fullName", {
                   required: "Please enter your full name.",
                   minLength: {
                     value: 2,
@@ -233,7 +254,7 @@ function AuthScreen({ mode = "login" }) {
               icon={Mail}
               type="email"
               autoComplete="email"
-              registration={register("email", {
+              registration={registerField("email", {
                 required: "Please enter your email address.",
                 pattern: {
                   value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
@@ -249,7 +270,7 @@ function AuthScreen({ mode = "login" }) {
               icon={LockKeyhole}
               type={showPassword ? "text" : "password"}
               autoComplete={isSignup ? "new-password" : "current-password"}
-              registration={register("password", {
+              registration={registerField("password", {
                 required: "Please enter your password.",
                 ...(isSignup
                   ? {
