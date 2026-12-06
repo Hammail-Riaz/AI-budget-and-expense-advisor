@@ -30,6 +30,27 @@ def create_app():
 
     app = Flask(__name__, instance_relative_config=True)
 
+    # Configure CORS
+    CORS(
+    app,
+    resources={
+        r"/api/*": {
+            "origins": [
+                "http://localhost:5173",
+                "http://127.0.0.1:5173",
+            ],
+            "methods": [
+                "GET", "POST", "PUT",
+                "PATCH", "DELETE", "OPTIONS"
+            ],
+            "allow_headers": [
+                "Content-Type",
+                "Authorization"
+            ],
+            "max_age": 600,
+        }
+    },  
+    )
     # Create instance directory
     os.makedirs(app.instance_path, exist_ok=True)
 
@@ -55,15 +76,6 @@ def create_app():
 
     register_blueprints(app)
 
-    # Configure CORS
-    CORS(
-        app,
-        resources={
-            r"/api/*": {
-                "origins": ["http://localhost:5173"]
-            }
-        }
-    )
 
 
     return app

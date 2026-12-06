@@ -21,12 +21,13 @@ function SpendWiseWorkspace() {
     dashboard,
     dashboardStats,
     transactions,
-    budget,
+    budgetData,
     budgetMonth,
     budgetYear,
     budgetLoading,
     changeBudgetPeriod,
-    saveBudget,
+    saveOverallBudget,
+    saveCategoryBudget,
     aiResponse,
     aiLoading,
     addTransaction,
@@ -120,14 +121,14 @@ function SpendWiseWorkspace() {
               path="/budgets"
               element={
                 <Budgets
-                  budget={budget}
+                  budgetData={budgetData}
                   budgetMonth={budgetMonth}
                   budgetYear={budgetYear}
-                  dashboardStats={dashboardStats}
                   budgetLoading={budgetLoading}
                   error={error}
                   onChangePeriod={changeBudgetPeriod}
-                  onSaveBudget={saveBudget}
+                  onSaveOverallBudget={saveOverallBudget}
+                  onSaveCategoryBudget={saveCategoryBudget}
                   onRefresh={refreshDashboard}
                 />
               }

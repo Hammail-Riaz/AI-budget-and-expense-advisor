@@ -26,17 +26,29 @@ export const financeService = {
     });
   },
 
-  getBudget(params = {}) {
+ 
+  getBudgets(params = {}) {
     const query = new URLSearchParams(params).toString();
+  
     return api(`/budget${query ? `?${query}` : ""}`);
   },
-
-  saveBudget(budgetData) {
-    return api("/budget", {
+  
+  saveOverallBudget(budgetData) {
+    return api("/budget/overall", {
       method: "POST",
       body: budgetData,
     });
   },
+  
+  saveCategoryBudget(budgetData) {
+    return api("/budget/category", {
+      method: "POST",
+      body: budgetData,
+    }
+    
+  );
+  },
+
   getInsights() {
     return api("/insights");
   },  

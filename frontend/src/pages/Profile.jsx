@@ -204,7 +204,8 @@ export default function Profile({
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
       >
-        <div>
+        <div className="grid grid-cols-2 gap-200 items-center">
+          <div>
           <span className="profile-eyebrow">
             <UserRound size={14} />
             YOUR ACCOUNT
@@ -212,6 +213,24 @@ export default function Profile({
 
           <h1>My Profile</h1>
           <p>Your personal details and financial activity, all in one place.</p>
+          </div>
+        <div className="px-3">
+          <button
+            onClick={handleLogout}
+            className="group flex w-full items-center gap-3 rounded-xl
+              px-4 py-3 text-sm font-medium text-slate-400
+              transition-all duration-300 ease-in-out
+              hover:bg-red-500/10 hover:text-red-400
+              active:scale-[0.98]"
+          >
+            <LogOut
+              size={18}
+              className="transition-transform duration-300
+                group-hover:-translate-x-1"
+            />
+            <span>Logout</span>
+          </button>
+        </div>
         </div>
       </motion.div>
 
@@ -542,12 +561,25 @@ export default function Profile({
             </div>
           )}
         </div>
-         <div>
-            <button onClick={handleLogout}>
-                <LogOut size={18} />
-                <span>Logout</span>
-            </button>
-          </div>
+         
+        {/* <div className="px-3">
+          <button
+            onClick={handleLogout}
+            className="group flex w-full items-center gap-3 rounded-xl
+              px-4 py-3 text-sm font-medium text-slate-400
+              transition-all duration-300 ease-in-out
+              hover:bg-red-500/10 hover:text-red-400
+              active:scale-[0.98]"
+          >
+            <LogOut
+              size={18}
+              className="transition-transform duration-300
+                group-hover:-translate-x-1"
+            />
+            <span>Logout</span>
+          </button>
+        </div> */}
+
       </section>
     </div>
   );
