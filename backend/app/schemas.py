@@ -1,6 +1,6 @@
 
 from marshmallow import Schema, fields, validate, validates, ValidationError, validates_schema
-from ..constants.categories import (
+from .constants.categories import (
     INCOME_CATEGORIES,
     EXPENSE_CATEGORIES
 )

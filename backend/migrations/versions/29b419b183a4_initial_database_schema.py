@@ -1,8 +1,8 @@
-"""Create V2 database schema
+"""initial database schema
 
-Revision ID: f065b505280d
+Revision ID: 29b419b183a4
 Revises: 
-Create Date: 2026-11-28 23:12:56.169485
+Create Date: 2026-12-05 21:20:13.963802
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = 'f065b505280d'
+revision = '29b419b183a4'
 down_revision = None
 branch_labels = None
 depends_on = None

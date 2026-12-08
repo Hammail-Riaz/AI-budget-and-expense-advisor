@@ -20,7 +20,7 @@ def register_blueprints(app):
     
     app.register_blueprint(
         budget_bp,
-        url_prefix="/api/budget"
+        url_prefix="/api/budgets"
     )
     
     app.register_blueprint(

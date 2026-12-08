@@ -1,0 +1,6 @@
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc5Njc1MzM5MywianRpIjoiOWY4Yzc4ZWItODE1Ny00NTAyLTg1ZjItYjlmOWUxYmM5MzgxIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3OTY3NTMzOTMsImNzcmYiOiJjNDllMjA5Yi1mYmI1LTQ0NGItOTQ1MC1hNWM2N2IwN2E2YTciLCJleHAiOjE3OTY3NTY5OTN9.YInPcZ0OcEDXuDrl8BMMnF-Up4jxO_TLcaoVHtVKyDQ
+{
+    "full_name": "Ahmed Khan",
+    "email": "ahmed@example.com",
+    "password": "StrongPass123"
+}
