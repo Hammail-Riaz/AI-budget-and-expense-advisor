@@ -1,8 +1,8 @@
-"""initial database schema
+"""empty message
 
-Revision ID: 29b419b183a4
+Revision ID: 6d331657a071
 Revises: 
-Create Date: 2026-12-05 21:20:13.963802
+Create Date: 2026-12-10 20:35:44.318671
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = '29b419b183a4'
+revision = '6d331657a071'
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -66,7 +66,7 @@ def upgrade():
     sa.Column('next_due_date', sa.Date(), nullable=False),
     sa.Column('is_active', sa.Boolean(), nullable=False),
     sa.Column('created_at', sa.DateTime(), server_default=sa.text('(CURRENT_TIMESTAMP)'), nullable=False),
-    sa.CheckConstraint("frequency IN ('daily', 'weekly', 'monthly', 'yearly')", name='check_recurring_bill_frequency'),
+    sa.CheckConstraint("frequency IN ('weekly', 'monthly', 'yearly')", name='check_recurring_bill_frequency'),
     sa.CheckConstraint('amount > 0', name='check_recurring_bill_amount'),
     sa.ForeignKeyConstraint(['user_id'], ['users.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id')
@@ -79,10 +79,14 @@ def upgrade():
     sa.Column('type', sa.String(length=10), nullable=False),
     sa.Column('description', sa.String(length=255), nullable=True),
     sa.Column('date', sa.Date(), nullable=False),
+    sa.Column('recurring_bill_id', sa.Integer(), nullable=True),
+    sa.Column('recurring_bill_due_date', sa.Date(), nullable=True),
     sa.CheckConstraint("type IN ('Income', 'Expense')", name='check_transaction_type'),
     sa.CheckConstraint('amount > 0', name='check_transaction_amount'),
+    sa.ForeignKeyConstraint(['recurring_bill_id'], ['recurring_bills.id'], ondelete='SET NULL'),
     sa.ForeignKeyConstraint(['user_id'], ['users.id'], ondelete='CASCADE'),
-    sa.PrimaryKeyConstraint('id')
+    sa.PrimaryKeyConstraint('id'),
+    sa.UniqueConstraint('recurring_bill_id', 'recurring_bill_due_date', name='unique_recurring_bill_payment')
     )
     # ### end Alembic commands ###
 
