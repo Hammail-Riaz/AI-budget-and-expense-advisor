@@ -1,4 +1,5 @@
 import { RefreshCw } from "lucide-react";
+import { useMemo } from "react";
 import {
   ResponsiveContainer,
   LineChart,
@@ -9,6 +10,8 @@ import {
   CartesianGrid,
   PieChart,
   Pie,
+  AreaChart,
+  Area,
   Cell,
   Legend,
 } from "recharts";
@@ -51,14 +54,65 @@ export function Dashboard({
       ? Number(dashboardStats.monthly_budget)
       : null;
 
-  const monthlySeries = (
-    Array.isArray(analytics?.monthly_expenses) ? analytics.monthly_expenses : []
-  ).map((m) => ({
-    ...m,
-    label: m.label || `${m.month}/${m.year}`,
-    total: Number(m.total) || 0,
-    budget: budgetLimitNum,
-  }));
+  // const monthlySeries = (
+  //   Array.isArray(analytics?.monthly_expenses) ? analytics.monthly_expenses : []
+  // ).map((m) => ({
+  //   ...m,
+  //   label: m.label || `${m.month}/${m.year}`,
+  //   total: Number(m.total) || 0,
+  //   budget: budgetLimitNum,
+  // }));
+
+  const monthlySeries = (() => {
+    const records = Array.isArray(analytics?.monthly_expenses)
+      ? analytics.monthly_expenses
+      : [];
+  
+    const categoryKeys = {
+      food: ["food", "groceries", "restaurant", "dining"],
+      utilities: ["utilities", "electricity", "water", "gas", "internet"],
+      subscription: ["subscription", "subscriptions", "streaming"],
+      transport: ["transport", "transportation", "fuel", "travel"],
+    };
+  
+    const result = new Map();
+  
+    records.forEach((m) => {
+      const month = Number(m.month);
+      const year = Number(m.year);
+    
+      if (!month || !year) return;
+    
+      const key = `${year}-${month}`;
+    
+      if (!result.has(key)) {
+        result.set(key, {
+          month,
+          year,
+          label: m.label || `${month}/${year}`,
+          food: 0,
+          utilities: 0,
+          subscription: 0,
+          transport: 0,
+        });
+      }
+    
+      const category = String(m.category || "").toLowerCase().trim();
+      const amount = Number(m.total) || 0;
+    
+      for (const [chartKey, aliases] of Object.entries(categoryKeys)) {
+        if (aliases.some((alias) => category.includes(alias))) {
+          result.get(key)[chartKey] += amount;
+          break;
+        }
+      }
+    });
+  
+    return [...result.values()]
+      .sort((a, b) => a.year - b.year || a.month - b.month)
+      .slice(-6);
+  })();
+  
 
   const categorySeries = (
     Array.isArray(analytics?.category_expenses) ? analytics.category_expenses : []
@@ -69,6 +123,70 @@ export function Dashboard({
     }))
     .filter((c) => c.value > 0);
 
+
+  //New Featute of Category Area Chart
+
+
+  const categoryMonthlySeries = (() => {
+    const now = new Date();
+
+    const months = Array.from({ length: 6 }, (_, index) => {
+      const date = new Date(
+        now.getFullYear(),
+        now.getMonth() - 5 + index,
+        1
+      );
+
+      return {
+        month: date.getMonth(),
+        year: date.getFullYear(),
+        label: date.toLocaleString("en-US", {
+          month: "short",
+        }),
+      };
+    });
+
+    const expenses = (transactions || []).filter((tx) => {
+      if (tx.type !== "Expense") return false;
+
+      const date = new Date(`${tx.date}T00:00:00`);
+
+      return (
+        !Number.isNaN(date.getTime()) &&
+        date >= new Date(months[0].year, months[0].month, 1) &&
+        date < new Date(now.getFullYear(), now.getMonth() + 1, 1)
+      );
+    });
+
+    const categories = [
+      ...new Set(expenses.map((tx) => tx.category)),
+    ];
+
+    const data = months.map((month) => {
+      const row = { label: month.label };
+
+      categories.forEach((category) => {
+        row[category] = 0;
+      });
+
+      expenses.forEach((tx) => {
+        const date = new Date(`${tx.date}T00:00:00`);
+
+        if (
+          date.getFullYear() === month.year &&
+          date.getMonth() === month.month
+        ) {
+          row[tx.category] += Number(tx.amount) || 0;
+        }
+      });
+
+      return row;
+    });
+
+    return { categories, data };
+  })();
+
+
   const totalIncome = dashboardStats?.total_income ?? "0.00";
   const totalExpenses = dashboardStats?.total_expenses ?? "0.00";
   const balance = dashboardStats?.balance ?? "0.00";
@@ -76,6 +194,16 @@ export function Dashboard({
   const totalExpensesNum = Number(totalExpenses) || 0;
   const remainingBudgetNum = hasBudget ? budgetLimitNum - totalExpensesNum : null;
   const utilizationPct = hasBudget && budgetLimitNum > 0  ? Math.min(100, (totalExpensesNum / budgetLimitNum) * 100)  : null;
+  const chartColors = [
+  "#6366f1",
+  "#14b8a6",
+  "#f59e0b",
+  "#ec4899",
+  "#8b5cf6",
+  "#06b6d4",
+  "#f97316",
+  "#84cc16",
+  ];
 
   return (
     <div className="page-content">
@@ -167,49 +295,142 @@ export function Dashboard({
           marginBottom: "1rem",
         }}
       >
-        <div className="card">
-          <h3 style={{ fontSize: "1rem", fontWeight: 700, marginBottom: "0.85rem" }}>
-            Monthly Expense Trend (6 Months)
-          </h3>
+        
+        <div className="card expense-ribbon-card">
+          <div className="expense-ribbon-header">
+            <div>
+              <h3>Monthly Category Spending</h3>
+              <p>Track how your spending changes across categories</p>
+            </div>
+          </div>
 
           {monthlySeries.length === 0 ? (
-            <p style={{ color: "var(--text-muted)", fontSize: "0.85rem" }}>
+            <p className="expense-ribbon-empty">
               No monthly expense trend data available.
             </p>
-          ) : (
-            <div style={{ width: "100%", height: 260 }}>
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={monthlySeries} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="label" tick={{ fontSize: 12 }} />
-                  <YAxis tick={{ fontSize: 12 }} />
-                  <Tooltip formatter={(val) => formatRs(val)} />
-                  <Legend />
-                  <Line
-                    type="monotone"
-                    dataKey="total"
-                    name="Expenses"
-                    stroke="#0d9488"
-                    strokeWidth={2.5}
-                    dot={{ r: 4 }}
-                    activeDot={{ r: 6 }}
-                  />
-                  {hasBudget && (
-                    <Line
+          ) : (         
+          <div className="expense-ribbon-chart">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart
+                data={categoryMonthlySeries.data}
+                margin={{ top: 15, right: 12, left: 5, bottom: 5 }}
+              >
+                <defs>
+                  {categoryMonthlySeries.categories.map((category, index) => {
+                    const colors = [
+                      "#10B981",
+                      "#6366F1",
+                      "#A78BFA",
+                      "#F59E0B",
+                      "#EC4899",
+                      "#06B6D4",
+                      "#F97316",
+                      "#84CC16",
+                    ];
+                  
+                    const color = colors[index % colors.length];
+                    const gradientId = `categoryGradient${index}`;
+                  
+                    return (
+                      <linearGradient
+                        key={gradientId}
+                        id={gradientId}
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0%" stopColor={color} stopOpacity={0.38} />
+                        <stop offset="95%" stopColor={color} stopOpacity={0.02} />
+                      </linearGradient>
+                    );
+                  })}
+                </defs>
+                
+                <CartesianGrid
+                  stroke="var(--border-color)"
+                  strokeDasharray="4 5"
+                  vertical={false}
+                />
+
+                <XAxis
+                  dataKey="label"
+                  tick={{ fill: "var(--text-muted)", fontSize: 11 }}
+                  axisLine={false}
+                  tickLine={false}
+                  dy={9}
+                />
+
+                <YAxis
+                  tickFormatter={(value) => `Rs ${value}`}
+                  tick={{ fill: "var(--text-muted)", fontSize: 11 }}
+                  axisLine={false}
+                  tickLine={false}
+                  width={75}
+                />
+
+                <Tooltip
+                  formatter={(value, name) => [formatRs(value), name]}
+                  contentStyle={{
+                    background: "var(--bg-card)",
+                    border: "1px solid var(--border-color)",
+                    borderRadius: "12px",
+                    color: "var(--text-main)",
+                    boxShadow: "var(--shadow-card)",
+                    padding: "12px",
+                  }}
+                  labelStyle={{
+                    color: "var(--text-main)",
+                    fontWeight: 700,
+                    marginBottom: 6,
+                  }}
+                />
+
+                <Legend
+                  verticalAlign="top"
+                  align="right"
+                  iconType="circle"
+                  wrapperStyle={{
+                    paddingBottom: "20px",
+                    fontSize: "12px",
+                    color: "var(--text-muted)",
+                  }}
+                />
+
+                {categoryMonthlySeries.categories.map((category, index) => {
+                  const colors = [
+                    "#10B981",
+                    "#6366F1",
+                    "#A78BFA",
+                    "#F59E0B",
+                    "#EC4899",
+                    "#06B6D4",
+                    "#F97316",
+                    "#84CC16",
+                  ];
+                
+                  return (
+                    <Area
+                      key={category}
                       type="monotone"
-                      dataKey="budget"
-                      name="Monthly Budget"
-                      stroke="#f59e0b"
-                      strokeWidth={2}
-                      strokeDasharray="5 5"
-                      dot={false}
+                      dataKey={category}
+                      name={category}
+                      stroke={colors[index % colors.length]}
+                      strokeWidth={2.8}
+                      fill={`url(#categoryGradient${index})`}
+                      fillOpacity={1}
+                      activeDot={{ r: 5, strokeWidth: 2 }}
+                      connectNulls
                     />
-                  )}
-                </LineChart>
-              </ResponsiveContainer>
-            </div>
+                  );
+                })}
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+
           )}
         </div>
+        
 
         <div className="card">
           <h3 style={{ fontSize: "1rem", fontWeight: 700, marginBottom: "0.85rem" }}>

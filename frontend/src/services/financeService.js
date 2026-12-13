@@ -50,6 +50,8 @@ export const financeService = {
   },
 
   getInsights() {
-    return api("/insights");
+    return api("/ai/advice", {
+      method: "POST",
+    })
   },  
 };
