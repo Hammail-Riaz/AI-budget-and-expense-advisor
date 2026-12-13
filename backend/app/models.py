@@ -75,6 +75,25 @@ class Transaction(db.Model):
     description = db.Column(db.String(255), nullable=True)
 
     date = db.Column(db.Date, nullable=False)
+    
+    recurring_bill_id = db.Column(
+    db.Integer,
+    db.ForeignKey(
+        "recurring_bills.id",
+        ondelete="SET NULL"
+    ),
+    nullable=True
+    )
+
+    recurring_bill_due_date = db.Column(
+        db.Date,
+        nullable=True
+    )
+
+    recurring_bill = db.relationship(
+        "RecurringBill",
+        back_populates="transactions"
+    )
 
     # SQLAlchemy relationship
     user = db.relationship(
@@ -92,6 +111,20 @@ class Transaction(db.Model):
             "type IN ('Income', 'Expense')",
             name="check_transaction_type"
         ),
+        db.UniqueConstraint(
+        "recurring_bill_id",
+        "recurring_bill_due_date",
+        name="unique_recurring_bill_payment"
+        ),
+        
+        db.CheckConstraint(
+            """
+            (recurring_bill_id IS NULL AND recurring_bill_due_date IS NULL)
+            OR
+            (recurring_bill_id IS NOT NULL AND recurring_bill_due_date IS NOT NULL)
+            """,
+            name="check_recurring_bill_link"
+        )
     )
 
     def __repr__(self):
@@ -242,6 +275,11 @@ class RecurringBill(db.Model):
         "User",
         back_populates="recurring_bills"
     )
+    
+    transactions = db.relationship(
+    "Transaction",
+    back_populates="recurring_bill"
+    )
 
     # Database constraints
     __table_args__ = (
@@ -250,7 +288,7 @@ class RecurringBill(db.Model):
             name="check_recurring_bill_amount"
         ),
         db.CheckConstraint(
-            "frequency IN ('daily', 'weekly', 'monthly', 'yearly')",
+            "frequency IN ('weekly', 'monthly', 'yearly')",
             name="check_recurring_bill_frequency"
         ),
         

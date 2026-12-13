@@ -1,11 +1,11 @@
-# Budget Management API — V2
+# Budget Management Endpoints
 
 **Project:** AI Budget & Expense Advisor  
 **Module:** Budget Management  
 **Base URL:** `/api/budgets`  
 **Authentication:** JWT Bearer Token  
 **Currency:** PKR  
-**API Version:** V2
+
 
 ---
 

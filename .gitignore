@@ -1,2 +1,25 @@
-__pycache__/_
 backend/.env
+AI Model/
+# Python generated files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environment files
+.env
+.env.*
+
+# Frontend dependencies and builds
+node_modules/
+dist/# Python generated files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environment files
+.env
+.env.*
+
+# Frontend dependencies and builds
+node_modules/
+dist/

@@ -6,7 +6,7 @@ from sqlalchemy import func
 from datetime import date
 from calendar import monthrange
 from decimal import Decimal
-
+from sqlalchemy import func
 
 def save_budget(data, user_id):
 
