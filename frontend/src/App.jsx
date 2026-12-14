@@ -5,7 +5,7 @@ import { useFinanceData } from "./hooks/useFinanceData";
 import { Sidebar } from "./components/Sidebar";
 import { TopBar } from "./components/TopBar";
 import { TransactionModal } from "./components/TransactionModal";
-import { Dashboard } from "./pages/Dashboard";
+import  Dashboard  from "./pages/Dashboard";
 import { Transactions } from "./pages/Transactions";
 import { Budgets } from "./pages/Budgets";
 import { AiInsights } from "./pages/AiInsights";
@@ -37,7 +37,11 @@ function SpendWiseWorkspace() {
     loading,
     error,
     sendAiPrompt,
-    analytics
+    analytics,
+    upcomingRecurring,
+    recurringSummary,
+    categoryBudgetPerformance,
+    sixMonthTrend,
   } = useFinanceData();
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -93,13 +97,25 @@ function SpendWiseWorkspace() {
               <Route
                 path="/dashboard"
               element={
+                // <Dashboard
+                //   dashboardStats={dashboardStats}
+                //   analytics={analytics}
+                //   transactions={transactions}
+                //   loading={loading}
+                //   error={error}
+                //   onRefresh={refreshDashboard}
+                // />
                 <Dashboard
                   dashboardStats={dashboardStats}
                   analytics={analytics}
                   transactions={transactions}
+                  upcomingRecurring={upcomingRecurring}
+                  recurringSummary={recurringSummary}
                   loading={loading}
                   error={error}
                   onRefresh={refreshDashboard}
+                  categoryBudgetPerformance={categoryBudgetPerformance}
+                  sixMonthTrend={sixMonthTrend}
                 />
               }
             />

@@ -211,6 +211,13 @@ export function useFinanceData() {
 
   const [transactions, setTransactions] = useState([]);
 
+  // Recurring bills for the Dashboard.
+  const [upcomingRecurring, setUpcomingRecurring] = useState([]);
+  const [recurringSummary, setRecurringSummary] = useState({});
+
+  const [categoryBudgetPerformance, setCategoryBudgetPerformance] =useState([]);
+  const [sixMonthTrend, setSixMonthTrend] = useState([]);
+
   // Budget data.
   const [budgetData, setBudgetData] = useState({
     period: null,
@@ -313,13 +320,12 @@ export function useFinanceData() {
     try {
       const results = await Promise.allSettled([
         financeService.getAnalytics(),
-
         financeService.getTransactions(),
-
         financeService.getBudgets({
           month: budgetMonth,
           year: budgetYear,
         }),
+        financeService.getDashboard(),  
       ]);
 
       // Ignore an outdated refresh request.
@@ -368,6 +374,45 @@ export function useFinanceData() {
         errors.push(
           results[2].reason?.message ||
             "Failed to load budgets."
+        );
+      }
+
+      // Recurring bills from the consolidated Dashboard API.
+      if (results[3].status === "fulfilled") {
+        const responseData = getResponseData(results[3].value);
+      
+        const dashboardData =
+          responseData?.dashboard ?? responseData;
+      
+        setUpcomingRecurring(
+          Array.isArray(dashboardData?.upcoming_recurring)
+            ? dashboardData.upcoming_recurring
+            : []
+        );
+      
+        setRecurringSummary(
+          dashboardData?.recurring_summary ?? {}
+        );
+        setCategoryBudgetPerformance(
+        Array.isArray(dashboardData?.category_budget_performance)
+            ? dashboardData.category_budget_performance
+            : []
+        );
+
+        setSixMonthTrend(
+          Array.isArray(dashboardData?.six_month_trend)
+            ? dashboardData.six_month_trend.map((item) => ({
+                ...item,
+                total_income: Number(item.total_income) || 0,
+                total_expenses: Number(item.total_expenses) || 0,
+                label: `${MONTH_NAMES[Number(item.month)] || item.month} ${item.year}`,
+              }))
+            : []
+        );
+      } else {
+        errors.push(
+          results[3].reason?.message ||
+            "Failed to load recurring bills."
         );
       }
 
@@ -567,6 +612,10 @@ export function useFinanceData() {
     dashboardStats,
     analytics,
     transactions,
+    upcomingRecurring,
+    recurringSummary,
+    categoryBudgetPerformance,
+    sixMonthTrend,
 
     // Budgets.
     budgetData,
