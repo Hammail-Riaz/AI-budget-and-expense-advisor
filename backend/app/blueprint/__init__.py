@@ -2,7 +2,6 @@
 from .transactions import transactions_bp
 from .dashboard import dashboard_bp
 from .budget import budget_bp
-from .analytics import analytics_bp
 from .ai import ai_bp
 from .auth import auth_bp
 from .recurring_bills import recurring_bills_bp
@@ -24,10 +23,7 @@ def register_blueprints(app):
         url_prefix="/api/budgets"
     )
     
-    app.register_blueprint(
-    analytics_bp,
-    url_prefix="/api/analytics"
-    )
+
     
     app.register_blueprint(
     ai_bp,

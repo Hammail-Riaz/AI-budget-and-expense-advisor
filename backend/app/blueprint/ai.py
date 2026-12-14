@@ -13,6 +13,14 @@ from ..services.financial_coach_service import (
     generate_financial_coach_response
 )
 
+from ..services.ai_financial_context import build_ai_financial_context
+
+from ..services.what_if_service import generate_what_if_prediction
+
+# IMPORTANT:
+# Replace this import with the actual location and function name
+# of your existing AI Context Builder.
+from ..services.ai_financial_context import build_ai_financial_context
 
 ai_bp = Blueprint("ai", __name__)
 
@@ -159,4 +167,71 @@ def financial_coach():
         return jsonify({
             "success": False,
             "message": "An unexpected server error occurred."
+        }), 500
+        
+        
+        
+
+@ai_bp.route("/what-if", methods=["POST"])
+@jwt_required()
+def what_if_prediction():
+
+    user_id = get_jwt_identity()
+
+    data = request.get_json(silent=True) or {}
+
+    scenario = data.get("scenario")
+
+    # Validate scenario.
+    if not isinstance(scenario, str) or not scenario.strip():
+        return jsonify({
+            "success": False,
+            "message": "Please provide a valid what-if scenario."
+        }), 400
+
+    scenario = scenario.strip()
+
+    if len(scenario) > 3000:
+        return jsonify({
+            "success": False,
+            "message": "Scenario cannot exceed 3000 characters."
+        }), 400
+
+    try:
+        prediction = generate_what_if_prediction(
+            user_id=user_id,
+            scenario=scenario,
+            context_builder=build_ai_financial_context
+        )
+
+        return jsonify({
+            "success": True,
+            "message": "What-if prediction generated successfully.",
+            "prediction": prediction
+        }), 200
+
+    except AIServiceError as e:
+        return jsonify({
+            "success": False,
+            "message": e.message
+        }), e.status_code
+
+    except SQLAlchemyError:
+        current_app.logger.exception(
+            "Database error during what-if prediction."
+        )
+
+        return jsonify({
+            "success": False,
+            "message": "Unable to retrieve financial information."
+        }), 500
+
+    except Exception:
+        current_app.logger.exception(
+            "Unexpected error during what-if prediction."
+        )
+
+        return jsonify({
+            "success": False,
+            "message": "Something went wrong while generating the prediction."
         }), 500

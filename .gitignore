@@ -1,1 +1,4 @@
 AI Model/
+.vscode/
+app-env/
+backend/app/__pycache__/
