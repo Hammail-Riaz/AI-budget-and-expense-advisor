@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import {
   LayoutGrid,
   ArrowLeftRight,
@@ -9,6 +10,7 @@ import {
   WalletCards,
   Menu,
   UserRound,
+  Repeat
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -16,18 +18,38 @@ const NAV_ITEMS = [
   { label: "Transactions", to: "/transactions", icon: ArrowLeftRight },
   { label: "Budgets", to: "/budgets", icon: Wallet },
   { label: "AI Insights", to: "/insights", icon: Sparkles },
+  { label: "Recurring Bills", to: "/recurring-bills", icon: Repeat },
   { label: "Profile", to: "/profile", icon: UserRound },
 ];
 
 export function Sidebar({
-  user = null,
+  user: userProp = null,
   onAccountClick,
 }) {
   const [collapsed, setCollapsed] = useState(false);
 
-  const displayName = user?.name || "Guest Account";
-  const initials = displayName
-    .split(" ")
+  const { user: authUser, loading } = useAuth();
+
+  // Prefer a user passed through props; otherwise use AuthContext.
+  const user = userProp ?? authUser;
+
+  // Display email as the main account label.
+  const displayName =
+    user?.full_name ||
+    (loading ? "Loading account..." : "Guest Account");
+
+  const secondaryText =
+    user?.email ||
+    user?.full_name ||
+    (user?.email ? "Signed in" : "Account settings");
+
+  const initials = (
+    user?.name ||
+    user?.full_name ||
+    user?.email ||
+    "G"
+  )
+    .split(/[\s@._-]+/)
     .filter(Boolean)
     .map((part) => part[0])
     .join("")
@@ -117,7 +139,8 @@ export function Sidebar({
               <span className="sidebar-account-info font-bold">
                 {displayName}
                 <small>
-                  {user?.email || "Account settings"}
+                  {/* {user?.email || "Account settings"} */}
+                  {secondaryText}
                 </small>
               </span>
 

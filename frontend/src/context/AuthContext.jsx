@@ -97,7 +97,7 @@ export function AuthProvider({ children }) {
       value={{
         user,
         loading,
-        isAuthenticated: Boolean(user),
+        isAuthenticated: Boolean(user), 
         login,
         register,
         logout,

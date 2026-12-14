@@ -1286,8 +1286,15 @@ body {
 }
 
 .btn-teal {
-  background: var(--teal);
+  /* background: var(--teal);
+   */
+  background: linear-gradient(
+    110deg,
+    var(--accent),
+    var(--accent-2)
+  );
   color: #ffffff;
+
 }
 
 .btn-teal:hover {

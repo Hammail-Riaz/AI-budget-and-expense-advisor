@@ -30,18 +30,18 @@ export const financeService = {
   getBudgets(params = {}) {
     const query = new URLSearchParams(params).toString();
   
-    return api(`/budget${query ? `?${query}` : ""}`);
+    return api(`/budgets${query ? `?${query}` : ""}`);
   },
   
   saveOverallBudget(budgetData) {
-    return api("/budget/overall", {
+    return api("/budgets/overall", {
       method: "POST",
       body: budgetData,
     });
   },
   
   saveCategoryBudget(budgetData) {
-    return api("/budget/category", {
+    return api("/budgets/category", {
       method: "POST",
       body: budgetData,
     }

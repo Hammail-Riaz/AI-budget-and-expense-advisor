@@ -1,0 +1,128 @@
+1. Primary brand colors
+
+Royal Purple
+
+Primary accent · --accent
+
+#8B5CF6
+
+
+
+Indigo
+
+Secondary accent · --accent-2
+
+#6366F1
+
+
+
+Light Lavender
+
+Accent highlight · --accent-light
+
+#A78BFA
+
+
+
+Pale Lavender
+
+Soft accent background · --accent-soft
+
+#F0EBFF
+
+
+
+global.css
+2. Light theme palette
+Color name	HEX code	Usage
+Snow White	#F7F8FC	Main app background
+Pure White	#FFFFFF	Cards and surfaces
+Deep Navy	#11182E	Sidebar
+Slate Navy	#273354	Active sidebar item
+Lavender Mist	#F0EEFF	Hover background
+Charcoal Blue	#172033	Main text
+Muted Slate	#748096	Secondary text
+Silver Gray	#A0A9BA	Light text
+Pale Gray	#E9ECF4	Borders and dividers
+Soft Gray	#E3E7F0	Component borders
+
+global.css
+3. Dark theme palette
+Color name	HEX code	Usage
+Midnight Navy	#0B1020	Main app background
+Deep Blue Slate	#151D33	Cards and surfaces
+Dark Midnight	#090E1C	Sidebar
+Steel Navy	#26345A	Active sidebar
+Dark Indigo	#202747	Hover background
+Ice White	#F1F5FF	Main text
+Muted Blue Gray	#A0AEC5	Secondary text
+Slate Blue	#7786A3	Subtle text
+Dark Border	#29344F	Borders
+
+global.css
+4. Financial status and highlight colors
+These colors are used to communicate financial states and provide visual variety.
+Color name	HEX code	Meaning
+Emerald Green	#10B981	Success (light)
+Mint Green	#34D399	Success (dark)
+Amber	#F59E0B	Warning (light)
+Golden Yellow	#FBBF24	Warning (dark)
+Rose Red	#F43F5E	Danger (light)
+Soft Coral	#FB7185	Danger (dark)
+Sky Blue	#0EA5E9	Information (light)
+Bright Sky	#38BDF8	Information (dark)
+Teal	#0D9488	Compatibility accent
+Deep Teal	#0F766E	Teal hover
+
+global.css
+5. Additional accent variations
+Your CSS also defines three selectable accent themes:
+
+Ocean
+
+#0EA5E9
+
+#2563EB
+
+
+Mint
+
+#10B981
+
+#0D9488
+
+
+Coral
+
+#F97316
+
+#EC4899
+
+6. Recommended palette for the landing page
+For consistency with the existing application, I recommend keeping Purple + Indigo as the default brand identity. Use blue, mint, and pink as animated decorative highlights rather than changing the entire website's identity.
+SpendWise AI — Brand palette
+
+Purple · Indigo · Sky Blue · Mint · Pink
+
+Background
+Light
+
+#F7F8FC
+
+Dark
+
+#0B1020
+
+
+
+Summary table
+Category	Main color
+Brand identity	Purple  #8B5CF6
+Secondary brand	Indigo  #6366F1
+Light background    	#F7F8FC
+Dark background     	#0B1020
+Cards (light)	        #FFFFFF
+Cards (dark)	        #151D33
+Main text (light)	    #172033
+Main text (dark)	    #F1F5FF
+Decorative highlights	Blue, Mint, Pink

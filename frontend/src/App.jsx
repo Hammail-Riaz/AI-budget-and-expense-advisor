@@ -15,6 +15,7 @@ import { AuthProvider, useAuth } from "./context/AuthContext";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import GuestRoute from "./routes/GuestRoute";
 import Profile from "./pages/Profile";
+import RecurringBills from "./pages/RecurringBills";
 
 function SpendWiseWorkspace() {
   const {
@@ -144,6 +145,10 @@ function SpendWiseWorkspace() {
                     error={error}
                   />
                 }
+              />
+              <Route
+                path="/recurring-bills"
+                element={<RecurringBills />}
               />
           </Routes>
         </main>
