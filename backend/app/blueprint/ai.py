@@ -235,3 +235,4 @@ def what_if_prediction():
             "success": False,
             "message": "Something went wrong while generating the prediction."
         }), 500
+    

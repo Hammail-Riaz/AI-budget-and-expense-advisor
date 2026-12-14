@@ -18,6 +18,7 @@ const NAV_ITEMS = [
   { label: "Transactions", to: "/transactions", icon: ArrowLeftRight },
   { label: "Budgets", to: "/budgets", icon: Wallet },
   { label: "AI Insights", to: "/insights", icon: Sparkles },
+  { label: "AI Coach", to: "/coach", icon: Sparkles },
   { label: "Recurring Bills", to: "/recurring-bills", icon: Repeat },
   { label: "Profile", to: "/profile", icon: UserRound },
 ];

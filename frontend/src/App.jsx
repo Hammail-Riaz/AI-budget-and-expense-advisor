@@ -16,6 +16,7 @@ import ProtectedRoute from "./routes/ProtectedRoute";
 import GuestRoute from "./routes/GuestRoute";
 import Profile from "./pages/Profile";
 import RecurringBills from "./pages/RecurringBills";
+import AiCoach from "./pages/AiCoach";
 
 function SpendWiseWorkspace() {
   const {
@@ -42,6 +43,7 @@ function SpendWiseWorkspace() {
     recurringSummary,
     categoryBudgetPerformance,
     sixMonthTrend,
+    spendingInsights,
   } = useFinanceData();
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -116,6 +118,7 @@ function SpendWiseWorkspace() {
                   onRefresh={refreshDashboard}
                   categoryBudgetPerformance={categoryBudgetPerformance}
                   sixMonthTrend={sixMonthTrend}
+                  spendingInsights={spendingInsights}
                 />
               }
             />
@@ -151,6 +154,7 @@ function SpendWiseWorkspace() {
               }
             />
             <Route path="/insights" element={<AiInsights />} />
+            <Route path="/coach" element={<AiCoach />} />
             <Route path="*" element={<Navigate to="/" replace />} />
             <Route
                 path="/profile"

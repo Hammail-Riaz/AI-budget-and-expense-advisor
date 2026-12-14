@@ -95,7 +95,7 @@ export function Dashboard({
   const payload = dashboardData?.dashboard || dashboardData ||
     dashboardStats?.dashboard || dashboardStats || {};
   const summary = payload.summary || dashboardStats || {};
-  const insightData = spendingInsights || payload.spending_insights || {};
+  const insightData = payload?.spending_insights || {};
   const categoryBudgets = Array.isArray(categoryBudgetPerformance)
     ? categoryBudgetPerformance
     : Array.isArray(payload.category_budget_performance)
@@ -196,11 +196,11 @@ export function Dashboard({
     expenses: Number(item.total_expenses ?? item.expenses) || 0,
   })), [trendRecords]);
 
-  const highestExpense = insightData.highest_expense;
-  const lowestExpense = insightData.lowest_expense;
-  const averageExpense = insightData.average_expense;
-  const highestCategory = insightData.highest_spending_category;
-  const expenseCount = insightData.expense_transaction_count;
+    const highestExpense = spendingInsights.highest_expense;
+    const lowestExpense = spendingInsights.lowest_expense;
+    const averageExpense = spendingInsights.average_expense;
+    const highestCategory = spendingInsights.highest_spending_category;
+    const expenseCount = spendingInsights.expense_transaction_count;
 
   const monthName = payload.period?.month
     ? new Date(Number(payload.period.year), Number(payload.period.month) - 1, 1)
@@ -360,7 +360,7 @@ export function Dashboard({
           </div>
           <span className="dashboard-section-tag">6 months</span>
         </div>
-              
+
         {trendData.length === 0 ? (
           <div className="dashboard-empty dashboard-empty-compact">
             Income and expense trend data will appear here when available.
@@ -377,14 +377,14 @@ export function Dashboard({
                   strokeDasharray="4 5"
                   vertical={false}
                 />
-      
+
                 <XAxis
                   dataKey="label"
                   tick={{ fill: "var(--text-muted)", fontSize: 12 }}
                   axisLine={false}
                   tickLine={false}
                 />
-      
+
                 <YAxis
                   tickFormatter={(value) => `Rs ${value}`}
                   tick={{ fill: "var(--text-muted)", fontSize: 12 }}
@@ -392,7 +392,7 @@ export function Dashboard({
                   tickLine={false}
                   width={78}
                 />
-      
+
                 <Tooltip
                   formatter={(value) => formatRs(value)}
                   contentStyle={{
@@ -403,14 +403,14 @@ export function Dashboard({
                     fontSize: 13,
                   }}
                 />
-      
+
                 <Legend
                   wrapperStyle={{
                     fontSize: 12,
                     color: "var(--text-muted)",
                   }}
                 />
-      
+
                 <Line
                   type="linear"
                   dataKey="income"
@@ -420,7 +420,7 @@ export function Dashboard({
                   dot={{ r: 3 }}
                   activeDot={{ r: 6 }}
                 />
-      
+
                 <Line
                   type="linear"
                   dataKey="expenses"
