@@ -302,7 +302,7 @@ def build_ai_financial_context(user_id, today=None):
         "period": current_month_key,
         "monthly_income": _money(current_income),
         "current_month_expenses": _money(current_expenses),
-        "net_balance": _money(net_balance),
+        "monthly_net_cash_flow": _money(net_balance),
         "monthly_budget": (
             _money(monthly_budget)
             if monthly_budget is not None
@@ -334,8 +334,7 @@ def build_ai_financial_context(user_id, today=None):
     categories = set(category_budget_map.keys())
 
     for month, category in category_totals.keys():
-        if month == current_month_key:
-            categories.add(category)
+        categories.add(category)
 
     category_analysis = []
 
@@ -653,7 +652,7 @@ def build_ai_financial_context(user_id, today=None):
     observed_months = {
         row.month
         for row in aggregates
-        if row.transaction_count > 0
+        if row.count > 0
     }
 
     completed_months_with_data = sum(
@@ -718,3 +717,4 @@ def build_ai_financial_context(user_id, today=None):
     }
 
     return financial_context
+

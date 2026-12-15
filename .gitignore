@@ -2,3 +2,13 @@ AI Model/
 .vscode/
 app-env/
 backend/app/__pycache__/
+backend/.env
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
