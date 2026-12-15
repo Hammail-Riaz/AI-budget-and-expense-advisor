@@ -1,0 +1,1010 @@
+
+.whatif-page {
+  --wi-purple: #8b5cf6;
+  --wi-indigo: #6366f1;
+  --wi-lavender: #a78bfa;
+  --wi-text: var(--text-main, #202039);
+  --wi-muted: var(--text-muted, #77758c);
+  --wi-card: var(--bg-card, #ffffff);
+  --wi-border: var(--border-color, #e9e7f2);
+
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 42px 24px 80px;
+  color: var(--wi-text);
+  background: var(--bg-main, #f7f8fc);
+}
+
+.whatif-container {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.whatif-background-glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.glow-one {
+  top: 100px;
+  left: -220px;
+  background: #a78bfa;
+}
+
+.glow-two {
+  top: 550px;
+  right: -220px;
+  background: #6366f1;
+}
+
+/* Hero */
+
+.whatif-hero {
+  max-width: 790px;
+  margin: 10px auto 46px;
+  text-align: center;
+  animation: wiFadeUp 0.7s ease both;
+}
+
+.whatif-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 15px;
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 30px;
+  color: var(--wi-purple);
+  background: rgba(139, 92, 246, 0.08);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.whatif-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8b5cf6;
+  box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.13);
+  animation: wiPulse 1.8s infinite;
+}
+
+.whatif-hero h1 {
+  margin: 24px 0 16px;
+  font-size: clamp(34px, 5.2vw, 58px);
+  line-height: 1.13;
+  font-weight: 800;
+  letter-spacing: -2.5px;
+}
+
+.whatif-hero h1 span {
+  color: transparent;
+  background: linear-gradient(110deg, #8b5cf6, #6366f1, #a78bfa);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.whatif-hero > p {
+  max-width: 650px;
+  margin: auto;
+  color: var(--wi-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Input panel */
+
+.whatif-input-panel {
+  padding: 30px;
+  border: 1px solid var(--wi-border);
+  border-radius: 25px;
+  background: var(--wi-card);
+  box-shadow: 0 18px 55px rgba(42, 34, 85, 0.07);
+  animation: wiFadeUp 0.8s ease both;
+}
+
+.whatif-input-title,
+.whatif-input-footer,
+.whatif-assessment-top,
+.whatif-metric-top,
+.whatif-category-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.whatif-small-label,
+.whatif-section-heading > span {
+  color: var(--wi-purple);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.whatif-input-title h2 {
+  margin: 7px 0 5px;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.whatif-input-title p {
+  margin: 0;
+  color: var(--wi-muted);
+  font-size: 13px;
+}
+
+.whatif-sparkle {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  color: white;
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  font-size: 23px;
+  box-shadow: 0 8px 22px rgba(139, 92, 246, 0.25);
+}
+
+.whatif-input-panel form {
+  margin-top: 25px;
+}
+
+.whatif-input-panel textarea {
+  width: 100%;
+  min-height: 125px;
+  padding: 18px;
+  resize: vertical;
+  border: 1px solid var(--wi-border);
+  border-radius: 16px;
+  outline: none;
+  color: var(--wi-text);
+  background: var(--bg-main, #f8f8fc);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.7;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.whatif-input-panel textarea:focus {
+  border-color: var(--wi-purple);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+}
+
+.whatif-input-panel textarea::placeholder {
+  color: var(--wi-muted);
+  opacity: 0.8;
+}
+
+.whatif-input-footer {
+  margin-top: 14px;
+}
+
+.whatif-input-footer > span {
+  color: var(--wi-muted);
+  font-size: 11px;
+}
+
+.whatif-generate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(110deg, #8b5cf6, #6366f1);
+  box-shadow: 0 8px 20px rgba(116, 85, 230, 0.22);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s, opacity 0.25s;
+}
+
+.whatif-generate-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(116, 85, 230, 0.3);
+}
+
+.whatif-generate-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.whatif-generate-btn > span:last-child {
+  font-size: 19px;
+}
+
+.whatif-examples {
+  margin-top: 25px;
+}
+
+.whatif-examples > span {
+  color: var(--wi-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.whatif-example-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.whatif-example-list button {
+  padding: 9px 13px;
+  border: 1px solid var(--wi-border);
+  border-radius: 30px;
+  color: var(--wi-muted);
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.whatif-example-list button:hover:not(:disabled) {
+  border-color: var(--wi-purple);
+  color: var(--wi-purple);
+  background: rgba(139, 92, 246, 0.07);
+  transform: translateY(-2px);
+}
+
+/* Error */
+
+.whatif-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 17px;
+  padding: 12px 15px;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 12px;
+  color: #dc4545;
+  background: rgba(239, 68, 68, 0.07);
+  font-size: 12px;
+}
+
+.whatif-error > span {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: white;
+  background: #dc4545;
+  font-weight: 800;
+}
+
+/* Loading */
+
+.whatif-loading {
+  padding: 75px 20px;
+  text-align: center;
+  animation: wiFadeUp 0.5s ease both;
+}
+
+.whatif-loading-orbit {
+  position: relative;
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 24px;
+  border: 3px solid rgba(139, 92, 246, 0.15);
+  border-top-color: #8b5cf6;
+  border-radius: 50%;
+  animation: wiSpin 1s linear infinite;
+}
+
+.whatif-loading-orbit span {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #6366f1;
+}
+
+.whatif-loading-orbit span:nth-child(1) {
+  top: 5px;
+  right: 5px;
+}
+
+.whatif-loading-orbit span:nth-child(2) {
+  bottom: 5px;
+  left: 5px;
+}
+
+.whatif-loading-orbit span:nth-child(3) {
+  bottom: 5px;
+  right: 5px;
+}
+
+.whatif-loading h3 {
+  margin: 0 0 9px;
+  font-size: 19px;
+}
+
+.whatif-loading p {
+  color: var(--wi-muted);
+  font-size: 13px;
+}
+
+/* Results and sections */
+
+.whatif-results {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  margin-top: 45px;
+}
+
+.whatif-result-section {
+  animation: wiFadeUp 0.65s ease both;
+}
+
+.whatif-section-heading {
+  margin-bottom: 18px;
+}
+
+.whatif-section-heading h2 {
+  margin: 7px 0;
+  font-size: clamp(21px, 3vw, 27px);
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.whatif-section-heading p {
+  margin: 0;
+  color: var(--wi-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Final assessment */
+
+.whatif-assessment {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 28px;
+  border: 1px solid rgba(139, 92, 246, 0.18);
+  border-radius: 22px;
+  background: linear-gradient(
+    115deg,
+    rgba(139, 92, 246, 0.11),
+    rgba(99, 102, 241, 0.07),
+    var(--wi-card)
+  );
+  animation: wiFadeUp 0.6s ease both;
+}
+
+.whatif-assessment h2 {
+  margin: 8px 0 0;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.whatif-assessment > p {
+  max-width: 800px;
+  margin: 17px 0 0;
+  color: var(--wi-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.whatif-assessment-badge {
+  padding: 9px 13px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.whatif-assessment-badge.positive {
+  color: #16865c;
+  background: rgba(22, 163, 106, 0.12);
+}
+
+.whatif-assessment-badge.negative {
+  color: #dc4545;
+  background: rgba(239, 68, 68, 0.11);
+}
+
+.whatif-assessment-badge.mixed {
+  color: #b7791f;
+  background: rgba(245, 158, 11, 0.13);
+}
+
+.whatif-assessment-badge.insufficient_data {
+  color: #77758c;
+  background: rgba(119, 117, 140, 0.12);
+}
+
+/* Understanding */
+
+.whatif-understanding-card {
+  display: flex;
+  gap: 16px;
+  padding: 23px;
+  border: 1px solid var(--wi-border);
+  border-radius: 18px;
+  background: var(--wi-card);
+  box-shadow: 0 8px 25px rgba(42, 34, 85, 0.035);
+}
+
+.whatif-understanding-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  color: #fff;
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+}
+
+.whatif-understanding-card > div:last-child {
+  min-width: 0;
+}
+
+.whatif-understanding-card p {
+  margin: 2px 0 13px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.whatif-change-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.whatif-change-tags span {
+  padding: 7px 11px;
+  border-radius: 8px;
+  color: var(--wi-purple);
+  background: rgba(139, 92, 246, 0.09);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+/* Financial metrics */
+
+.whatif-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.whatif-metric-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--wi-border);
+  border-radius: 17px;
+  background: var(--wi-card);
+  box-shadow: 0 8px 24px rgba(42, 34, 85, 0.035);
+  animation: wiFadeUp 0.55s ease both;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.whatif-metric-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(94, 74, 160, 0.1);
+}
+
+.whatif-metric-top > span:first-child {
+  color: var(--wi-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.whatif-metric-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  color: var(--wi-purple);
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.whatif-metric-card > strong {
+  display: block;
+  overflow-wrap: anywhere;
+  margin-top: 18px;
+  font-size: clamp(16px, 2vw, 21px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.whatif-savings-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 16px;
+  padding: 23px 25px;
+  border-radius: 18px;
+  color: white;
+  background: linear-gradient(110deg, #8b5cf6, #6366f1);
+  box-shadow: 0 12px 27px rgba(111, 85, 225, 0.2);
+}
+
+.whatif-savings-card span {
+  display: block;
+  margin-bottom: 7px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.whatif-savings-card strong {
+  font-size: clamp(22px, 4vw, 31px);
+  font-weight: 800;
+}
+
+.whatif-savings-icon {
+  display: grid;
+  place-items: center;
+  width: 49px;
+  height: 49px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 25px;
+}
+
+.whatif-impact-explanation {
+  margin: 14px 2px 0;
+  color: var(--wi-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Category cards */
+
+.whatif-category-grid,
+.whatif-opportunity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.whatif-category-card,
+.whatif-opportunity-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--wi-border);
+  border-radius: 18px;
+  background: var(--wi-card);
+  box-shadow: 0 8px 24px rgba(42, 34, 85, 0.035);
+  animation: wiFadeUp 0.55s ease both;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.whatif-category-card:hover,
+.whatif-opportunity-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.45);
+}
+
+.whatif-category-top h3,
+.whatif-opportunity-card h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.whatif-status {
+  padding: 7px 10px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.whatif-status.within_budget {
+  color: #16865c;
+  background: rgba(22, 163, 106, 0.1);
+}
+
+.whatif-status.over_budget {
+  color: #dc4545;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.whatif-status.no_budget_data {
+  color: #77758c;
+  background: rgba(119, 117, 140, 0.1);
+}
+
+.whatif-category-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 23px 0 16px;
+}
+
+.whatif-category-values div {
+  min-width: 0;
+}
+
+.whatif-category-values span {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--wi-muted);
+  font-size: 10px;
+}
+
+.whatif-category-values strong {
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+
+.whatif-priority {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  color: var(--wi-purple);
+  background: rgba(139, 92, 246, 0.08);
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.whatif-category-card > p,
+.whatif-opportunity-card > p {
+  margin: 0;
+  color: var(--wi-muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+/* Opportunities */
+
+.whatif-opportunity-number {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: var(--wi-purple);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+.whatif-opportunity-card > p {
+  margin-top: 10px;
+}
+
+.whatif-recommendation {
+  margin-top: 18px;
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(139, 92, 246, 0.07);
+}
+
+.whatif-recommendation > span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--wi-purple);
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.2px;
+}
+
+.whatif-recommendation strong {
+  display: block;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.whatif-recommendation p {
+  margin: 8px 0 0;
+  color: var(--wi-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* Trade-offs and action plan */
+
+.whatif-tradeoff-list,
+.whatif-action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.whatif-tradeoff-card,
+.whatif-action-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 19px;
+  border: 1px solid var(--wi-border);
+  border-radius: 15px;
+  background: var(--wi-card);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.whatif-tradeoff-card:hover,
+.whatif-action-card:hover {
+  transform: translateX(4px);
+  border-color: rgba(139, 92, 246, 0.4);
+}
+
+.whatif-tradeoff-card > span,
+.whatif-action-number {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  color: var(--wi-purple);
+  background: rgba(139, 92, 246, 0.1);
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.whatif-tradeoff-card h3,
+.whatif-action-card h3 {
+  margin: 2px 0 6px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.whatif-tradeoff-card p,
+.whatif-action-card p {
+  margin: 0;
+  color: var(--wi-muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+/* Details */
+
+.whatif-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.whatif-details-card {
+  padding: 19px;
+  border: 1px solid var(--wi-border);
+  border-radius: 15px;
+  background: var(--wi-card);
+}
+
+.whatif-details-card summary {
+  color: var(--wi-text);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.whatif-details-card ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 18px;
+  margin: 17px 0 0;
+}
+
+.whatif-details-card li {
+  padding-left: 3px;
+  color: var(--wi-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Empty state and disclaimer */
+
+.whatif-empty {
+  padding: 25px;
+  border: 1px dashed var(--wi-border);
+  border-radius: 15px;
+  color: var(--wi-muted);
+  background: var(--wi-card);
+  font-size: 13px;
+  text-align: center;
+}
+
+.whatif-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 17px;
+  border: 1px solid rgba(99, 102, 241, 0.16);
+  border-radius: 14px;
+  color: var(--wi-muted);
+  background: rgba(99, 102, 241, 0.055);
+}
+
+.whatif-disclaimer > span {
+  color: var(--wi-indigo);
+  font-size: 18px;
+}
+
+.whatif-disclaimer p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.whatif-new-scenario {
+  align-self: center;
+  padding: 12px 20px;
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  border-radius: 30px;
+  color: var(--wi-purple);
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.whatif-new-scenario:hover {
+  color: white;
+  background: linear-gradient(110deg, #8b5cf6, #6366f1);
+  transform: translateY(-2px);
+}
+
+/* Spinner */
+
+.whatif-spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: wiSpin 0.7s linear infinite;
+}
+
+/* Animations */
+
+@keyframes wiFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wiSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wiPulse {
+  50% {
+    box-shadow: 0 0 0 8px rgba(139, 92, 246, 0);
+  }
+}
+
+/* Dark theme */
+
+[data-theme="dark"] .whatif-page,
+.dark .whatif-page {
+  --wi-text: #f0efff;
+  --wi-muted: #a4a5bd;
+  --wi-card: #151d33;
+  --wi-border: rgba(176, 169, 220, 0.14);
+  background: var(--bg-main, #0b1020);
+}
+
+[data-theme="dark"] .whatif-input-panel textarea,
+.dark .whatif-input-panel textarea {
+  background: #10182b;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .whatif-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .whatif-page {
+    padding: 28px 15px 55px;
+  }
+
+  .whatif-hero {
+    margin-bottom: 30px;
+  }
+
+  .whatif-hero h1 {
+    letter-spacing: -1.5px;
+  }
+
+  .whatif-input-panel {
+    padding: 20px;
+    border-radius: 19px;
+  }
+
+  .whatif-input-title h2 {
+    font-size: 20px;
+  }
+
+  .whatif-input-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .whatif-generate-btn {
+    width: 100%;
+  }
+
+  .whatif-category-grid,
+  .whatif-opportunity-grid,
+  .whatif-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .whatif-assessment {
+    padding: 21px;
+  }
+
+  .whatif-assessment-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .whatif-results {
+    gap: 29px;
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: 390px) {
+  .whatif-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .whatif-metric-card {
+    padding: 17px;
+  }
+
+  .whatif-example-list {
+    flex-direction: column;
+  }
+
+  .whatif-example-list button {
+    text-align: left;
+  }
+
+  .whatif-category-values {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatif-page *,
+  .whatif-page *::before,
+  .whatif-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -10,7 +10,8 @@ import {
   WalletCards,
   Menu,
   UserRound,
-  Repeat
+  Repeat,
+  PencilSparkles
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -21,6 +22,8 @@ const NAV_ITEMS = [
   { label: "AI Coach", to: "/coach", icon: Sparkles },
   { label: "Recurring Bills", to: "/recurring-bills", icon: Repeat },
   { label: "Profile", to: "/profile", icon: UserRound },
+  { label: "What-if", to: "/what-if", icon: PencilSparkles },
+
 ];
 
 export function Sidebar({

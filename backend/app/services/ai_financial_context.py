@@ -655,6 +655,7 @@ def build_ai_financial_context(user_id, today=None):
         for row in aggregates
         if row.transaction_count > 0
     }
+    
 
     completed_months_with_data = sum(
         1

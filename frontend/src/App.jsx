@@ -17,6 +17,7 @@ import GuestRoute from "./routes/GuestRoute";
 import Profile from "./pages/Profile";
 import RecurringBills from "./pages/RecurringBills";
 import AiCoach from "./pages/AiCoach";
+import WhatIf from "./pages/WhatIf";
 
 function SpendWiseWorkspace() {
   const {
@@ -170,7 +171,11 @@ function SpendWiseWorkspace() {
                 path="/recurring-bills"
                 element={<RecurringBills />}
               />
-          </Routes>
+              <Route
+               path="/what-if"
+               element={<WhatIf/>}
+             />
+          </Routes> 
         </main>
       </div>
 

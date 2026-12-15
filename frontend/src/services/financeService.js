@@ -64,4 +64,10 @@
       },
     });
   },
+  generateWhatIfPrediction(scenario) {
+  return api("/ai/what-if", {
+    method: "POST",
+    body: { scenario },
+  });
+  },
   };
