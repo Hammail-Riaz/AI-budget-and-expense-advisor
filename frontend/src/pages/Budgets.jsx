@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import {
   Wallet,
@@ -6,7 +5,12 @@ import {
   CheckCircle2,
   Plus,
   Layers,
+  CalendarDays,
+  TrendingUp,
+  AlertTriangle,
+  ArrowUpRight,
 } from "lucide-react";
+import "./../assets/styles/Budgets.css";
 
 const MONTHS = [
   "January", "February", "March", "April",
@@ -36,36 +40,25 @@ function formatMoney(value) {
 
 function ProgressBar({ percentage }) {
   const value = Number(percentage || 0);
+  const safeValue = Math.max(0, Math.min(100, value));
+  const isOverBudget = value > 90;
 
   return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: "0.6rem",
-        marginTop: "0.7rem",
-      }}
-    >
+    <div className="budget-progress-wrap">
       <div
-        style={{
-          flex: 1,
-          height: 8,
-          background: "#e2e8f0",
-          borderRadius: 999,
-          overflow: "hidden",
-        }}
+        className={`budget-progress-track ${isOverBudget ? "is-warning" : ""}`}
+        role="progressbar"
+        aria-valuenow={Math.max(0, value)}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label="Budget usage"
       >
         <div
-          style={{
-            width: `${Math.min(100, value)}%`,
-            height: "100%",
-            background: value > 90 ? "#ef4444" : "#0d9488",
-            transition: "width 0.3s ease",
-          }}
+          className={`budget-progress-fill ${isOverBudget ? "is-warning" : ""}`}
+          style={{ width: `${safeValue}%` }}
         />
       </div>
-
-      <strong style={{ fontSize: "0.8rem" }}>
+      <strong className={`budget-progress-value ${isOverBudget ? "is-warning" : ""}`}>
         {value.toFixed(2)}%
       </strong>
     </div>
@@ -173,473 +166,232 @@ export function Budgets({
   };
 
   return (
-    <div className="page-content">
-
-      {/* Page Header */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "flex-start",
-          flexWrap: "wrap",
-          gap: "1rem",
-          marginBottom: "1.2rem",
-        }}
-      >
-        <div>
-          <h1 style={{ fontSize: "1.5rem", fontWeight: 700 }}>
-            Budget Management
-          </h1>
-
-          <p style={{ color: "var(--text-muted)", fontSize: "0.85rem" }}>
-            Manage your monthly and category-wise spending limits.
-          </p>
+    <main className="budgets-page page-content">
+      <header className="budgets-header">
+        <div className="budgets-heading-copy">
+          <span className="budgets-eyebrow"><Wallet size={14} /> FINANCIAL CONTROL CENTER</span>
+          <h1>Budget Management</h1>
+          <p>Plan your monthly spending, set category limits, and stay in control of your money.</p>
         </div>
-
         <button
           type="button"
-          className="btn btn-outline"
+          className="budgets-refresh-btn"
           onClick={onRefresh}
           disabled={budgetLoading}
         >
-          <RefreshCw size={15} />
-          Refresh
+          <RefreshCw size={16} className={budgetLoading ? "budgets-spin" : ""} />
+          {budgetLoading ? "Refreshing..." : "Refresh data"}
         </button>
-      </div>
+      </header>
 
-      {/* Notifications */}
-      {error && (
-        <div
-          className="card"
-          style={{
-            borderColor: "#ef4444",
-            color: "#dc2626",
-            marginBottom: "1rem",
-          }}
-        >
-          {error}
+      {(error || formError || statusMessage) && (
+        <div className="budgets-notices" aria-live="polite">
+          {error && <div className="budget-notice budget-notice-error"><AlertTriangle size={17} /><span>{error}</span></div>}
+          {formError && <div className="budget-notice budget-notice-error"><AlertTriangle size={17} /><span>{formError}</span></div>}
+          {statusMessage && <div className="budget-notice budget-notice-success"><CheckCircle2 size={17} /><span>{statusMessage}</span></div>}
         </div>
       )}
 
-      {formError && (
-        <div
-          className="card"
-          style={{
-            borderColor: "#ef4444",
-            color: "#dc2626",
-            marginBottom: "1rem",
-          }}
-        >
-          {formError}
+      <section className="budget-period-panel">
+        <div className="budget-period-intro">
+          <span className="budget-period-icon"><CalendarDays size={18} /></span>
+          <div>
+            <h2>Budget period</h2>
+            <p>Choose the month you want to manage</p>
+          </div>
         </div>
-      )}
-
-      {statusMessage && (
-        <div
-          className="card"
-          style={{
-            color: "#0f766e",
-            marginBottom: "1rem",
-            display: "flex",
-            alignItems: "center",
-            gap: "0.5rem",
-          }}
-        >
-          <CheckCircle2 size={17} />
-          {statusMessage}
+        <div className="budget-period-controls">
+          <label className="budget-field budget-period-field">
+            <span>Month</span>
+            <select
+              className="select"
+              value={budgetMonth}
+              disabled={budgetLoading}
+              onChange={(e) => changePeriod(Number(e.target.value), Number(budgetYear))}
+            >
+              {MONTHS.map((month, index) => (
+                <option key={month} value={index + 1}>{month}</option>
+              ))}
+            </select>
+          </label>
+          <label className="budget-field budget-year-field">
+            <span>Year</span>
+            <input
+              type="number"
+              className="input"
+              min="2020"
+              max="2100"
+              value={budgetYear}
+              disabled={budgetLoading}
+              onChange={(e) => {
+                const year = Number(e.target.value);
+                if (year >= 2020 && year <= 2100) {
+                  changePeriod(Number(budgetMonth), year);
+                }
+              }}
+            />
+          </label>
         </div>
-      )}
-
-      {/* Period Selector */}
-      <div
-        className="card"
-        style={{
-          display: "flex",
-          gap: "0.85rem",
-          alignItems: "center",
-          flexWrap: "wrap",
-          marginBottom: "1rem",
-        }}
-      >
-        <strong>Budget Period:</strong>
-
-        <select
-          className="select"
-          value={budgetMonth}
-          disabled={budgetLoading}
-          onChange={(e) =>
-            changePeriod(Number(e.target.value), Number(budgetYear))
-          }
-        >
-          {MONTHS.map((month, index) => (
-            <option key={month} value={index + 1}>
-              {month}
-            </option>
-          ))}
-        </select>
-
-        <input
-          type="number"
-          className="input"
-          min="2020"
-          max="2100"
-          style={{ width: 120 }}
-          value={budgetYear}
-          disabled={budgetLoading}
-          onChange={(e) => {
-            const year = Number(e.target.value);
-
-            if (year >= 2020 && year <= 2100) {
-              changePeriod(Number(budgetMonth), year);
-            }
-          }}
-        />
-      </div>
+      </section>
 
       {budgetLoading ? (
-        <div className="card">
-          Loading budget information...
-        </div>
+        <section className="budget-loading-panel">
+          <span className="budget-loader" />
+          <div><strong>Loading your budgets</strong><p>Getting your latest spending information...</p></div>
+        </section>
       ) : (
         <>
-          {/* Overall Budget */}
-          <section style={{ marginBottom: "1.5rem" }}>
-            <h2
-              style={{
-                fontSize: "1.1rem",
-                fontWeight: 700,
-                marginBottom: "0.8rem",
-              }}
-            >
-              Overall Monthly Budget
-            </h2>
+          <section className="budget-section">
+            <div className="budget-section-heading">
+              <div>
+                <span className="budget-section-kicker">YOUR MONTHLY PLAN</span>
+                <h2>Overall monthly budget</h2>
+                <p>See your total spending limit and how much is left.</p>
+              </div>
+              <span className="budget-section-icon budget-icon-purple"><Wallet size={20} /></span>
+            </div>
 
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-                gap: "1rem",
-                alignItems: "start",
-              }}
-            >
-              {/* Overall Statistics */}
-              <div className="card">
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                  }}
-                >
-                  <h3 style={{ fontWeight: 700 }}>
-                    Monthly Overview
-                  </h3>
-                  <Wallet size={19} color="#0d9488" />
+            <div className="budget-layout-grid">
+              <article className="budget-card budget-overview-card">
+                <div className="budget-card-heading">
+                  <div><span className="budget-card-icon budget-icon-teal"><TrendingUp size={18} /></span><h3>Monthly overview</h3></div>
+                  <span className="budget-card-caption">{MONTHS[Number(budgetMonth) - 1]} {budgetYear}</span>
                 </div>
-
                 {overall ? (
                   <>
-                    <div
-                      style={{
-                        fontSize: "1.8rem",
-                        fontWeight: 700,
-                        marginTop: "0.8rem",
-                      }}
-                    >
-                      {formatMoney(overall.monthly_limit)}
-                    </div>
-
-                    <div
-                      style={{
-                        display: "grid",
-                        gridTemplateColumns: "1fr 1fr",
-                        gap: "0.8rem",
-                        marginTop: "1rem",
-                      }}
-                    >
-                      <div>
-                        <p className="text-muted">Total Expenses</p>
-                        <strong>
-                          {formatMoney(overall.total_expenses)}
-                        </strong>
+                    <div className="budget-total-label">Total budget limit</div>
+                    <div className="budget-total-amount">{formatMoney(overall.monthly_limit)}</div>
+                    <div className="budget-stat-grid">
+                      <div className="budget-stat-box">
+                        <span>Total expenses</span>
+                        <strong>{formatMoney(overall.total_expenses)}</strong>
                       </div>
-
-                      <div>
-                        <p className="text-muted">Remaining</p>
-                        <strong
-                          style={{
-                            color:
-                              Number(overall.remaining) < 0
-                                ? "#dc2626"
-                                : "#0d9488",
-                          }}
-                        >
-                          {formatMoney(overall.remaining)}
-                        </strong>
+                      <div className="budget-stat-box">
+                        <span>Remaining</span>
+                        <strong className={Number(overall.remaining) < 0 ? "budget-negative" : "budget-positive"}>{formatMoney(overall.remaining)}</strong>
                       </div>
                     </div>
-
-                    <ProgressBar
-                      percentage={overall.usage_percentage}
-                    />
-
+                    <div className="budget-usage-heading"><span>Budget usage</span><span>{Number(overall.usage_percentage || 0) > 100 ? "Over limit" : "On track"}</span></div>
+                    <ProgressBar percentage={overall.usage_percentage} />
                     {Number(overall.usage_percentage) > 100 && (
-                      <p
-                        style={{
-                          color: "#dc2626",
-                          fontSize: "0.82rem",
-                          marginTop: "0.6rem",
-                        }}
-                      >
-                        You have exceeded your overall monthly budget.
-                      </p>
+                      <p className="budget-warning-text"><AlertTriangle size={15} /> You have exceeded your overall monthly budget.</p>
                     )}
                   </>
                 ) : (
-                  <p
-                    style={{
-                      color: "var(--text-muted)",
-                      marginTop: "0.8rem",
-                    }}
-                  >
-                    No overall budget has been created for this period.
-                  </p>
+                  <div className="budget-empty-state">
+                    <span><Wallet size={22} /></span>
+                    <strong>No overall budget yet</strong>
+                    <p>Create a monthly limit to start tracking your total spending.</p>
+                  </div>
                 )}
-              </div>
+              </article>
 
-              {/* Overall Budget Form */}
-              <div className="card">
-                <h3
-                  style={{
-                    fontWeight: 700,
-                    marginBottom: "0.8rem",
-                  }}
-                >
-                  {overall ? "Update Overall Budget" : "Create Overall Budget"}
-                </h3>
-
-                <form
-                  onSubmit={handleOverallSubmit}
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "0.8rem",
-                  }}
-                >
-                  <label style={{ fontSize: "0.85rem", fontWeight: 600 }}>
-                    Monthly Limit (PKR)
-
-                    <input
+              <article className="budget-card budget-form-card">
+                <div className="budget-card-heading">
+                  <div><span className="budget-card-icon budget-icon-purple"><Wallet size={18} /></span><h3>{overall ? "Update overall budget" : "Create overall budget"}</h3></div>
+                </div>
+                <p className="budget-form-description">Set the maximum amount you want to spend during this month.</p>
+                <form onSubmit={handleOverallSubmit} className="budget-form">
+                  <label className="budget-field">
+                    <span>Monthly limit <small>(PKR)</small></span>
+                    <div className="budget-input-shell"><span>Rs</span><input
                       className="input"
                       type="number"
                       min="0.01"
                       step="0.01"
                       required
                       placeholder="e.g. 25000"
-                      style={{
-                        width: "100%",
-                        marginTop: "0.4rem",
-                      }}
                       value={monthlyLimit}
                       onChange={(e) => setMonthlyLimit(e.target.value)}
-                    />
+                    /></div>
                   </label>
-
-                  <button
-                    className="btn btn-teal"
-                    type="submit"
-                    disabled={submittingOverall}
-                    style={{ justifyContent: "center" }}
-                  >
-                    {submittingOverall ? "Saving..." : "Save Overall Budget"}
+                  <button className="budget-submit-btn" type="submit" disabled={submittingOverall}>
+                    {submittingOverall ? <><RefreshCw size={16} className="budgets-spin" /> Saving...</> : <><CheckCircle2 size={16} /> Save overall budget</>}
                   </button>
                 </form>
-              </div>
+              </article>
             </div>
           </section>
 
-          {/* Category Budgets */}
-          <section>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "0.5rem",
-                marginBottom: "0.8rem",
-              }}
-            >
-              <Layers size={19} />
-              <h2 style={{ fontSize: "1.1rem", fontWeight: 700 }}>
-                Category Budgets
-              </h2>
+          <section className="budget-section budget-category-section">
+            <div className="budget-section-heading">
+              <div>
+                <span className="budget-section-kicker">SPENDING BY CATEGORY</span>
+                <h2>Category budgets</h2>
+                <p>Give each spending category its own limit and monitor its usage.</p>
+              </div>
+              <span className="budget-section-icon budget-icon-blue"><Layers size={20} /></span>
             </div>
 
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-                gap: "1rem",
-                alignItems: "start",
-              }}
-            >
-              {/* Category Form */}
-              <div className="card">
-                <h3
-                  style={{
-                    fontWeight: 700,
-                    marginBottom: "0.8rem",
-                  }}
-                >
-                  <Plus size={16} style={{ verticalAlign: "middle" }} />{" "}
-                  Create or Update Category Budget
-                </h3>
-
-                <form
-                  onSubmit={handleCategorySubmit}
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "0.8rem",
-                  }}
-                >
-                  <label style={{ fontSize: "0.85rem", fontWeight: 600 }}>
-                    Expense Category
-
-                    <select
-                      className="select"
-                      value={category}
-                      onChange={(e) => setCategory(e.target.value)}
-                      style={{
-                        width: "100%",
-                        marginTop: "0.4rem",
-                      }}
-                    >
-                      {CATEGORIES.map((item) => (
-                        <option key={item} value={item}>
-                          {item}
-                        </option>
-                      ))}
+            <div className="budget-layout-grid">
+              <article className="budget-card budget-form-card">
+                <div className="budget-card-heading">
+                  <div><span className="budget-card-icon budget-icon-blue"><Plus size={18} /></span><h3>Create or update category budget</h3></div>
+                </div>
+                <p className="budget-form-description">Choose a category and assign a monthly spending limit.</p>
+                <form onSubmit={handleCategorySubmit} className="budget-form">
+                  <label className="budget-field">
+                    <span>Expense category</span>
+                    <select className="select" value={category} onChange={(e) => setCategory(e.target.value)}>
+                      {CATEGORIES.map((item) => <option key={item} value={item}>{item}</option>)}
                     </select>
                   </label>
-
-                  <label style={{ fontSize: "0.85rem", fontWeight: 600 }}>
-                    Category Limit (PKR)
-
-                    <input
+                  <label className="budget-field">
+                    <span>Category limit <small>(PKR)</small></span>
+                    <div className="budget-input-shell"><span>Rs</span><input
                       className="input"
                       type="number"
                       min="0.01"
                       step="0.01"
                       required
                       placeholder="e.g. 8000"
-                      style={{
-                        width: "100%",
-                        marginTop: "0.4rem",
-                      }}
                       value={categoryLimit}
                       onChange={(e) => setCategoryLimit(e.target.value)}
-                    />
+                    /></div>
                   </label>
-
-                  <button
-                    type="submit"
-                    className="btn btn-teal"
-                    disabled={submittingCategory}
-                    style={{ justifyContent: "center" }}
-                  >
-                    {submittingCategory ? "Saving..." : "Save Category Budget"}
+                  <button type="submit" className="budget-submit-btn budget-submit-blue" disabled={submittingCategory}>
+                    {submittingCategory ? <><RefreshCw size={16} className="budgets-spin" /> Saving...</> : <><Plus size={16} /> Save category budget</>}
                   </button>
                 </form>
-              </div>
+              </article>
 
-              {/* Category Statistics */}
-              <div className="card">
-                <h3
-                  style={{
-                    fontWeight: 700,
-                    marginBottom: "1rem",
-                  }}
-                >
-                  Category Spending Overview
-                </h3>
-
+              <article className="budget-card budget-category-list-card">
+                <div className="budget-card-heading">
+                  <div><span className="budget-card-icon budget-icon-amber"><Layers size={18} /></span><h3>Category spending overview</h3></div>
+                  <span className="budget-count-pill">{categories.length} {categories.length === 1 ? "category" : "categories"}</span>
+                </div>
                 {categories.length === 0 ? (
-                  <p style={{ color: "var(--text-muted)" }}>
-                    No category budgets have been created for this period.
-                  </p>
+                  <div className="budget-empty-state budget-empty-compact">
+                    <span><Layers size={22} /></span>
+                    <strong>No category budgets yet</strong>
+                    <p>Your category limits will appear here once created.</p>
+                  </div>
                 ) : (
-                  <div
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "1rem",
-                    }}
-                  >
+                  <div className="budget-category-list">
                     {categories.map((item) => (
-                      <div
-                        key={item.category}
-                        style={{
-                          paddingBottom: "0.9rem",
-                          borderBottom: "1px solid var(--border-color, #e2e8f0)",
-                        }}
-                      >
-                        <div
-                          style={{
-                            display: "flex",
-                            justifyContent: "space-between",
-                            gap: "0.5rem",
-                          }}
-                        >
-                          <strong>{item.category}</strong>
-
-                          <strong
-                            style={{
-                              color:
-                                Number(item.remaining) < 0
-                                  ? "#dc2626"
-                                  : "var(--text-main)",
-                            }}
-                          >
-                            {formatMoney(item.remaining)}
-                          </strong>
+                      <div className="budget-category-item" key={item.category}>
+                        <div className="budget-category-topline">
+                          <div className="budget-category-name"><span className="budget-category-dot" /> <strong>{item.category}</strong></div>
+                          <strong className={Number(item.remaining) < 0 ? "budget-negative" : "budget-category-remaining"}>{formatMoney(item.remaining)} <small>left</small></strong>
                         </div>
-
-                        <div
-                          style={{
-                            fontSize: "0.8rem",
-                            color: "var(--text-muted)",
-                            marginTop: "0.35rem",
-                          }}
-                        >
-                          Spent: {formatMoney(item.total_spent)}
-                          {" / "}
-                          Limit: {formatMoney(item.limit_amount)}
+                        <div className="budget-category-meta">
+                          <span>Spent: <strong>{formatMoney(item.total_spent)}</strong></span>
+                          <span>Limit: <strong>{formatMoney(item.limit_amount)}</strong></span>
                         </div>
-
-                        <ProgressBar
-                          percentage={item.usage_percentage}
-                        />
-
-                        {Number(item.usage_percentage) > 100 && (
-                          <p
-                            style={{
-                              color: "#dc2626",
-                              fontSize: "0.78rem",
-                              marginTop: "0.4rem",
-                            }}
-                          >
-                            Budget exceeded
-                          </p>
-                        )}
+                        <ProgressBar percentage={item.usage_percentage} />
+                        {Number(item.usage_percentage) > 100 && <p className="budget-warning-text"><AlertTriangle size={14} /> Budget exceeded</p>}
                       </div>
                     ))}
                   </div>
                 )}
-              </div>
+              </article>
             </div>
           </section>
         </>
       )}
-    </div>
+      <div className="budget-page-footer"><span>SpendWise</span><span>Small steps. Better financial control.</span><ArrowUpRight size={14} /></div>
+    </main>
   );
 }
+
+export default Budgets;

@@ -199,7 +199,7 @@ export default function Profile({
 
   return (
     <div className="profile-page">
-      <motion.div
+      {/* <motion.div
         className="profile-page-heading"
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -232,7 +232,42 @@ export default function Profile({
           </button>
         </div>
         </div>
+      </motion.div> */}
+
+
+        
+      <motion.div
+        className="profile-page-heading"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+      >
+        <div className="profile-heading-content">
+            
+          <div className="profile-heading-text">
+            <span className="profile-eyebrow">
+              <UserRound size={14} />
+              YOUR ACCOUNT
+            </span>
+            
+            <h1>My Profile</h1>
+            <p>
+              Your personal details and financial activity, all in one place.
+            </p>
+          </div>
+            
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="profile-logout-btn"
+          >
+            <LogOut size={18} className="profile-logout-icon" />
+            <span>Logout</span>
+          </button>
+            
+        </div>
       </motion.div>
+
+
 
       {/* Profile identity */}
       <motion.section

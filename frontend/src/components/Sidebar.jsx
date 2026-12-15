@@ -11,7 +11,8 @@ import {
   Menu,
   UserRound,
   Repeat,
-  PencilSparkles
+  PencilSparkles,
+  Whistle
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -19,10 +20,10 @@ const NAV_ITEMS = [
   { label: "Transactions", to: "/transactions", icon: ArrowLeftRight },
   { label: "Budgets", to: "/budgets", icon: Wallet },
   { label: "AI Insights", to: "/insights", icon: Sparkles },
-  { label: "AI Coach", to: "/coach", icon: Sparkles },
+  { label: "AI Coach", to: "/coach", icon: Whistle   },
   { label: "Recurring Bills", to: "/recurring-bills", icon: Repeat },
-  { label: "Profile", to: "/profile", icon: UserRound },
   { label: "What-if", to: "/what-if", icon: PencilSparkles },
+  { label: "Profile", to: "/profile", icon: UserRound },
 
 ];
 

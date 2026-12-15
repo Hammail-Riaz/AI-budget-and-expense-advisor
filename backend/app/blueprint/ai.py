@@ -36,7 +36,7 @@ def generate_advice():
         financial_context = build_ai_financial_context(
             user_id=user_id
         )
-        print(financial_context)  # Debugging line to inspect the context
+        # print(financial_context)  # Debugging line to inspect the context
 
         # Step 2: Generate AI behavioral analysis
         ai_analysis = generate_ai_financial_report(
@@ -261,4 +261,3 @@ def what_if_prediction():
             "success": False,
             "message": "Something went wrong while generating the prediction."
         }), 500
-    

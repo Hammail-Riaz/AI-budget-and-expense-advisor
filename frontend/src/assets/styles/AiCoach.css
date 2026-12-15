@@ -266,6 +266,7 @@
 }
 
 .ai-coach-welcome h2 {
+  font-family: 'DM Sans';
   max-width: 620px;
   margin: 16px 0 12px;
   font-size: clamp(30px, 4vw, 43px);
@@ -963,6 +964,7 @@
   --coach-card: #151d33;
   --coach-border: #29324b;
   --coach-soft: #292244;
+  background: var(--bg-main, #1a233b);    
 }
 
 [data-theme="dark"] .ai-coach-welcome-icon,
@@ -1269,3 +1271,4 @@
 .ai-coach-message-content th {
   font-weight: 700;
 }
+

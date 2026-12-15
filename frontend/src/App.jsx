@@ -7,7 +7,7 @@ import { TopBar } from "./components/TopBar";
 import { TransactionModal } from "./components/TransactionModal";
 import  Dashboard  from "./pages/Dashboard";
 import { Transactions } from "./pages/Transactions";
-import { Budgets } from "./pages/Budgets";
+import  Budgets  from "./pages/Budgets";
 import { AiInsights } from "./pages/AiInsights";
 import {LandingHome}from "./pages/LandingHome";
 import { Login, Signup } from "./pages/AuthPages";

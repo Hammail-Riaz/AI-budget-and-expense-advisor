@@ -671,3 +671,110 @@
     transition-duration: .01ms !important;
   }
 }
+
+
+
+/* Profile heading layout */
+.profile-heading-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+}
+
+/* Heading content */
+.profile-heading-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-heading-text h1 {
+  margin: 12px 0 6px;
+  font-size: 35px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--text-main);
+}
+
+.profile-heading-text p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Logout button */
+.profile-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  flex-shrink: 0;
+  padding: 11px 20px;
+
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+
+  background: transparent;
+  color: #94a3b8;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Logout icon */
+.profile-logout-icon {
+  transition: transform 0.25s ease;
+}
+
+/* Red hover effect */
+.profile-logout-btn:hover {
+  color: #f87171;
+  background-color: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.45);
+  box-shadow: 0 4px 18px rgba(239, 68, 68, 0.12);
+}
+
+.profile-logout-btn:hover .profile-logout-icon {
+  transform: translateX(-3px);
+}
+
+/* Click effect */
+.profile-logout-btn:active {
+  transform: scale(0.96);
+}
+
+/* Keyboard accessibility */
+.profile-logout-btn:focus-visible {
+  outline: 2px solid #f87171;
+  outline-offset: 3px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 640px) {
+  .profile-heading-content {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .profile-logout-btn {
+    align-self: flex-start;
+  }
+
+  .profile-heading-text h1 {
+    font-size: 24px;
+  }
+}
