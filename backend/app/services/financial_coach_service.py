@@ -9,7 +9,9 @@ from groq import (
     APIStatusError
 )
 
-from .ai_service import build_financial_report, AIServiceError
+from .ai_financial_context import build_ai_financial_context
+
+from .ai_service import AIServiceError
 
 from .financial_coach_prompt import FINANCIAL_COACH_SYSTEM_PROMPT
 
@@ -26,7 +28,7 @@ def generate_financial_coach_response(user_id, message, history=None):
     """
 
     # 1. Check Groq API configuration
-    api_key = os.getenv("GROQ_API_KEY")
+    api_key = os.getenv("GROQ_API_KEY_coach")
 
     if not api_key:
         raise AIServiceError(
@@ -35,7 +37,7 @@ def generate_financial_coach_response(user_id, message, history=None):
         )
 
     # 2. Retrieve user's financial report
-    financial_report = build_financial_report(user_id)
+    financial_report = build_ai_financial_context(user_id)
 
     # 3. Prepare financial context
     financial_context = json.dumps(

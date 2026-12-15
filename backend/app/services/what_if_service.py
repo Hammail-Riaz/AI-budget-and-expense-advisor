@@ -56,8 +56,8 @@ def generate_what_if_prediction(user_id, scenario, context_builder):
         context_text = str(financial_context)
 
     # 2. Get Groq configuration.
-    api_key = current_app.config.get("GROQ_API_KEY") or os.getenv(
-        "GROQ_API_KEY"
+    api_key = current_app.config.get("GROQ_API_KEY_whatif") or os.getenv(
+        "GROQ_API_KEY_whatif"
     )
 
     model = current_app.config.get("GROQ_MODEL") or os.getenv(

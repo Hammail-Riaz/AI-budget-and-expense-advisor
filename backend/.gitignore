@@ -1,0 +1,7 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local database
+backend/instance/budget.db
+backend/instance/budget_backup.db
