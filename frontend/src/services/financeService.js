@@ -70,4 +70,50 @@
     body: { scenario },
   });
   },
+
+
+  // ==============================
+  // RECURRING BILLS
+  // ==============================
+
+  getRecurringBills() {
+    return api("/recurring-bills");
+  },
+
+  createRecurringBill(billData) {
+    return api("/recurring-bills", {
+      method: "POST",
+      body: billData,
+    });
+  },
+
+  updateRecurringBill(id, billData) {
+    return api(`/recurring-bills/${id}`, {
+      method: "PATCH",
+      body: billData,
+    });
+  },
+
+  deleteRecurringBill(id) {
+    return api(`/recurring-bills/${id}`, {
+      method: "DELETE",
+    });
+  },
+
+  payRecurringBill(id, paymentData) {
+    return api(`/recurring-bills/${id}/pay`, {
+      method: "POST",
+      body: paymentData,
+    });
+  },
+
+  linkRecurringBillTransaction(id, transactionId) {
+    return api(`/recurring-bills/${id}/link-transaction`, {
+      method: "POST",
+      body: { transaction_id: Number(transactionId) },
+    });
+  },
+
+
+
   };
