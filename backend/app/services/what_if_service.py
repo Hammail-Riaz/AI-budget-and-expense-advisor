@@ -59,11 +59,16 @@ def generate_what_if_prediction(user_id, scenario, context_builder):
     api_key = current_app.config.get("GROQ_API_KEY_whatif") or os.getenv(
         "GROQ_API_KEY_whatif"
     )
+    api_key = os.getenv("GROQ_API_KEY_whatif")
 
+    print("API key exists:", bool(api_key))
+    print("API key length:", len(api_key.strip()) if api_key else 0)
+    print("API key has surrounding whitespace:", api_key != api_key.strip() if api_key else False)
     model = current_app.config.get("GROQ_MODEL") or os.getenv(
         "GROQ_MODEL",
         "openai/gpt-oss-20b"
     )
+    
 
     if not api_key:
         raise AIServiceError(

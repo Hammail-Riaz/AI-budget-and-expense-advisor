@@ -211,7 +211,7 @@ function AuthScreen({ mode = "login" }) {
             </p>
           </div>
 
-          <button
+          {/* <button
             type="button"
             className="auth-google-button"
             onClick={handleGoogle}
@@ -224,7 +224,7 @@ function AuthScreen({ mode = "login" }) {
             <span />
             <small>OR CONTINUE WITH EMAIL</small>
             <span />
-          </div>
+          </div> */}
 
           <form className="auth-form" onSubmit={handleSubmit(onSubmit)} noValidate>
             {isSignup && (
