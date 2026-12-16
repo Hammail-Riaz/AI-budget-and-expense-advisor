@@ -34,7 +34,16 @@
 // const BASE_URL =
 //   import.meta.env.VITE_API_BASE_URL ||
 //   "http://127.0.0.1:5000/api";
-const BASE_URL = "/api";  
+
+const API_ORIGIN = (
+  import.meta.env.VITE_API_BASE_URL ||
+  "http://127.0.0.1:5000"
+).replace(/\/+$/, "");
+
+const BASE_URL = `${API_ORIGIN}/api`;
+
+
+
 // const BASE_URL = (
 //   import.meta.env.VITE_API_BASE_URL || "/api"
 // ).replace(/\/$/, "");
